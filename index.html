@@ -4,6 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#071018">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Рубеж">
   <meta name="description" content="РУБЕЖ: протокол выживания. Макар про, Искра и Луч. Четыре сектора станции, семь видов оружия и встречи с героями после каждого уровня.">
   <title>РУБЕЖ — протокол выживания</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23071018'/%3E%3Cpath d='M17 49V15h21l10 10v12H29v12zm12-23v7h9v-7z' fill='%23ff8b57'/%3E%3C/svg%3E">
@@ -63,7 +67,346 @@
  .debrief-content{padding:20px 24px 18px}.debrief-content>.eyebrow{font-size:8px;letter-spacing:1px}.debrief-content h2{font-size:26px;max-width:none;margin:8px 0}.debrief-summary{font-size:11px;line-height:1.45;margin-bottom:13px}.hero-dialogue{gap:11px}.hero-line{padding-left:12px}.hero-line strong{font-size:14px}.hero-line>div>span{font-size:8px;letter-spacing:1px}.hero-line p{font-size:12px;line-height:1.45;margin-top:5px}.debrief-actions{margin-top:16px}.debrief-actions .btn{font-size:13px;min-height:48px;padding:12px}.debrief-actions p{font-size:9px;margin-top:7px}
 }
 
+/* V6: landscape play keeps the aiming area between the two thumb zones. */
+:root {
+  --safe-left: env(safe-area-inset-left, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
+  --safe-top: env(safe-area-inset-top, 0px);
+}
+.screen { overscroll-behavior: contain; scrollbar-color: #466575 transparent; }
+.screen > .panel, .screen > .debrief-panel, .screen > .rotate-panel { flex-shrink: 0; }
+.touch-mode .btn, .touch-mode .text-btn { min-height: 48px; }
+.touch-mode .icon-btn { flex: 0 0 48px; min-width: 48px; }
+.immersive-hint {
+  margin: 9px 0 3px; color: #8baab8; font-size: 11px; line-height: 1.45;
+  text-align: center;
+}
+.install-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0 16px; }
+.install-actions:not(:has(> :not(.hidden))) { display: none; }
+.install-actions .text-btn { min-height: 48px; color: #91e4da; font-size: 12px; }
+.offline-ready {
+  display: inline-flex; align-items: center; gap: 6px; min-height: 30px;
+  color: #86c1b2; font: 9px/1.4 monospace; letter-spacing: .5px;
+}
+.offline-ready::before { content: ''; width: 5px; height: 5px; border-radius: 50%; background: #82d0b6; }
+#installHint { min-height: 0; margin: 6px 0 10px; font-size: 11px; }
+#fullscreenButton[aria-pressed="true"] { color: #a6fff1; border-color: #7be6d76b; background: #16413dcc; }
+
+#rotateScreen {
+  z-index: 190;
+  padding: max(20px, var(--safe-top)) max(18px, var(--safe-right)) max(20px, var(--safe-bottom)) max(18px, var(--safe-left));
+  background: radial-gradient(ellipse at 50% 25%, #173443 0, #081621 52%, #030b12 100%);
+  overflow-x: hidden; overflow-y: auto;
+}
+.rotate-panel { width: min(430px, 100%); margin: auto; text-align: center; padding: 18px 8px; }
+.rotate-phone { display: block; width: 144px; height: 108px; margin: 0 auto 25px; color: #84e5db; filter: drop-shadow(0 0 24px #57bca633); }
+.rotate-panel > .eyebrow { font-size: 10px; letter-spacing: 1.5px; color: #88b8c5; }
+.rotate-panel h2 { font-size: clamp(28px, 8vw, 36px); line-height: 1.12; letter-spacing: -.8px; margin: 13px 0 15px; outline: none; }
+.rotate-panel > p { font-size: 14px; line-height: 1.65; color: #a8c0cc; margin-bottom: 26px; }
+.rotate-panel > button { display: block; width: 100%; min-height: 50px; }
+.rotate-panel > .text-btn { margin-top: 8px; font-size: 13px; }
+body[data-game-state="rotate"] #hud,
+body[data-game-state="rotate"] #touchControls { display: none !important; }
+
+@media (orientation: landscape) and (max-height: 650px) {
+  /* The document remains fixed; each menu owns its vertical scrolling. */
+  .screen:not(.menu-screen), #arsenalScreen, #debriefScreen {
+    padding: max(8px, var(--safe-top)) max(12px, var(--safe-right)) max(8px, var(--safe-bottom)) max(12px, var(--safe-left));
+    align-items: flex-start; overflow-x: hidden; overflow-y: auto;
+  }
+  .screen > .panel, .screen > .debrief-panel { margin: auto; min-width: 0; max-width: 100%; }
+  .panel { padding: 16px; border-radius: 12px; }
+  .panel h2 { font-size: 26px; line-height: 1.1; margin: 6px 0 8px; }
+  .panel > .eyebrow { font-size: 9px; }
+  .panel-copy { font-size: 12px; line-height: 1.45; margin-bottom: 12px; }
+  .panel-footnote { font-size: 10px; line-height: 1.4; margin-top: 8px; }
+  .btn, .actions .btn, .text-btn, .difficulty-choices button,
+  .graphics-setting select, .help-tabs button { min-height: 48px; }
+  .btn, .actions .btn { padding: 12px 14px; font-size: 13px; }
+  .text-btn { font-size: 12px; }
+
+  /* Compact loadout: class on the left, difficulty and launch on the right. */
+  .menu-screen { padding: 0; }
+  .menu-topline {
+    position: relative; inset: auto; min-height: 25px;
+    padding: max(8px, var(--safe-top)) max(16px, var(--safe-right)) 0 max(16px, var(--safe-left));
+    font-size: 9px; letter-spacing: 1px;
+  }
+  .brand-kicker { gap: 7px; }
+  .brand-kicker i { width: 10px; height: 13px; border-width: 1px; border-right-width: 4px; }
+  .version { font-size: 8px; }
+  .menu-shell {
+    display: block; width: min(960px, 100%); min-height: 0;
+    padding: 8px max(16px, var(--safe-right)) 0 max(16px, var(--safe-left));
+  }
+  .menu-intro { max-width: none; display: flex; align-items: center; gap: 18px; margin: 0 0 10px; }
+  .menu-intro > .eyebrow, .menu-intro > .description, .menu-features, .controls-hint { display: none; }
+  .wordmark { font-size: 48px; line-height: 1; margin: 0; flex-shrink: 0; }
+  .tagline { font-size: 18px; line-height: 1.2; letter-spacing: -.4px; margin: 0; }
+  .sector-route { flex: 1; max-width: 380px; gap: 5px; margin: 0 0 0 auto; }
+  .sector-route div { padding: 5px 7px; }
+  .sector-route b { display: inline; font-size: 9px; margin: 0 4px 0 0; }
+  .sector-route span { font-size: 10px; }
+  .loadout-panel {
+    display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: start; gap: 8px 20px; padding: 12px 14px; margin: 0;
+  }
+  .loadout-panel > .panel-heading { display: none; }
+  .loadout-panel > fieldset:first-of-type { grid-column: 1; grid-row: 1; }
+  .loadout-panel > .class-detail { grid-column: 1; grid-row: 2 / 5; min-width: 0; min-height: 0; padding: 0; }
+  .loadout-panel > fieldset:nth-of-type(2) { grid-column: 2; grid-row: 1; }
+  .loadout-panel > .graphics-setting { grid-column: 2; grid-row: 2; padding: 0; margin: 0; border: 0; }
+  .loadout-panel > .start-btn { grid-column: 2; grid-row: 3; margin: 0; font-size: 14px; }
+  .loadout-panel > .immersive-hint { grid-column: 2; grid-row: 4; margin: 0; font-size: 10px; }
+  .loadout-panel > .menu-links { grid-column: 1 / -1; grid-row: 5; margin: 0; gap: 14px; border-top: 1px solid var(--line); }
+  .loadout-panel > .install-actions { grid-column: 1 / -1; grid-row: 6; }
+  .loadout-panel > #installHint { grid-column: 1 / -1; grid-row: 7; margin: 0; }
+  .loadout-panel > .menu-record { display: none; }
+  .loadout-panel legend { font-size: 11px; margin-bottom: 6px; }
+  .class-choices { gap: 6px; }
+  .class-choice { min-height: 60px; min-width: 48px; padding: 6px 2px; font-size: 11px; gap: 4px; }
+  .class-choice svg { width: 21px; height: 21px; }
+  .class-detail strong { font-size: 13px; }
+  .class-detail p { font-size: 12px; line-height: 1.45; margin: 6px 0; }
+  .class-detail > span { font-size: 11px; line-height: 1.5; }
+  .difficulty-choices { gap: 4px; }
+  .difficulty-choices button { min-width: 48px; padding: 5px 2px; font-size: 11px; }
+  .setting-description { min-height: 0; font-size: 11px; line-height: 1.4; margin: 6px 0 0; }
+  .graphics-setting { font-size: 12px; gap: 10px; }
+  .graphics-setting select { width: min(156px, 65%); padding-left: 10px; font-size: 12px; }
+  .menu-footer {
+    position: relative; inset: auto; width: auto; margin: 0;
+    padding: 0 max(16px, var(--safe-right)) max(4px, var(--safe-bottom)) max(16px, var(--safe-left));
+    font-size: 8px; letter-spacing: .3px;
+  }
+  .menu-footer .text-btn { min-height: 48px; font-size: 11px; }
+
+  /* A single 64 px top rail; the objective occupies its middle lower line. */
+  .touch-mode { --hud-inset-left: max(12px, var(--safe-left)); --hud-inset-right: max(12px, var(--safe-right)); --identity-width: 100px; }
+  .touch-mode #hud::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0;
+    height: calc(74px + var(--safe-top)); pointer-events: none;
+    background: linear-gradient(#03101aec 0%, #04121bc7 73%, transparent);
+  }
+  .touch-mode .hud-top {
+    top: max(6px, var(--safe-top)); left: var(--hud-inset-left); right: var(--hud-inset-right);
+    height: 58px; grid-template-columns: var(--identity-width) minmax(0, 1fr) 154px;
+    gap: 10px; align-items: start;
+  }
+  .touch-mode .hud-identity { min-width: 0; padding-top: 2px; }
+  .touch-mode .hud-identity > .label { font-size: 8px; line-height: 1.2; letter-spacing: .7px; }
+  .touch-mode .hud-identity strong { font-size: 13px; line-height: 1.35; letter-spacing: .2px; margin-top: 3px; white-space: nowrap; }
+  .touch-mode .difficulty-badge { margin-top: 3px; padding: 2px 4px; font-size: 8px; line-height: 1; }
+  .touch-mode .sector-display { min-width: 0; text-align: left; padding: 1px 0 0; border: 0; display: flex; align-items: baseline; flex-wrap: wrap; gap: 2px 8px; }
+  .touch-mode .sector-display > .label { font-size: 8px; line-height: 1.2; letter-spacing: .3px; white-space: nowrap; }
+  .touch-mode .sector-display > strong { font-size: 14px; line-height: 1.2; letter-spacing: 0; }
+  .touch-mode .encounter-line { flex: 0 0 100%; justify-content: flex-start; align-items: center; flex-direction: row; gap: 7px; font-size: 8px; line-height: 1.2; letter-spacing: 0; margin-top: 2px; }
+  .touch-mode .wave-track { gap: 3px; }
+  .touch-mode .wave-track i { width: 9px; height: 3px; }
+  .touch-mode .hud-actions { grid-column: 3; grid-row: 1; gap: 5px; }
+  .touch-mode .hud-actions .icon-btn { width: 48px; height: 48px; min-height: 48px; border-radius: 9px; background: #0a1c28e6; }
+  .touch-mode .objective-panel {
+    top: calc(max(6px, var(--safe-top)) + 38px);
+    left: calc(var(--hud-inset-left) + var(--identity-width) + 10px);
+    right: calc(var(--hud-inset-right) + 164px); width: auto;
+    padding: 0; border: 0; background: none;
+  }
+  .touch-mode .objective-panel > .label, .touch-mode .objective-panel > #remainingValue { display: none; }
+  .touch-mode .objective-panel > strong { display: block; margin: 0; color: #e0cdb6; font-size: 10px; line-height: 1.3; font-weight: 600; }
+  .touch-mode .radar-panel { left: var(--hud-inset-left); right: auto; top: calc(max(6px, var(--safe-top)) + 69px); width: 64px; }
+  .touch-mode .radar-panel canvas { width: 64px; height: 64px; border-radius: 7px; opacity: .9; }
+  .touch-mode .radar-panel > span { display: none; }
+  .touch-mode .boss-hud { top: calc(max(6px, var(--safe-top)) + 71px); width: min(300px, 40vw); }
+  .touch-mode .boss-caption { font-size: 8px; line-height: 1.3; letter-spacing: 0; }
+  .touch-mode .boss-track { margin-top: 4px; }
+
+  /* Health and ammunition sit between, never underneath, the thumb controls. */
+  .touch-mode .hud-bottom {
+    left: calc(50% + (var(--hud-inset-left) - var(--hud-inset-right)) / 2); right: auto;
+    bottom: calc(6px + var(--safe-bottom)); transform: translateX(-50%);
+    width: min(202px, calc(100vw - var(--hud-inset-left) - var(--hud-inset-right) - 308px));
+    min-height: 43px; padding: 6px 9px 5px;
+    display: grid; grid-template-columns: minmax(70px, .95fr) minmax(0, 1fr); align-items: center; gap: 10px;
+    border: 1px solid #91bacb2b; border-radius: 9px;
+    background: linear-gradient(140deg, #091924ed, #04111bd9); box-shadow: 0 4px 18px #0004;
+  }
+  .touch-mode .vitals { width: auto; min-width: 0; }
+  .touch-mode .vitals .label { font-size: 8px; line-height: 1.1; letter-spacing: .4px; }
+  .touch-mode .vitals b { font-size: 20px; line-height: 1; }
+  .touch-mode .health-track { height: 4px; margin-top: 5px; }
+  .touch-mode .ammo-block { min-width: 0; width: auto; font-size: 0; line-height: 1; white-space: nowrap; }
+  .touch-mode .ammo-current { font-size: 24px; line-height: 1; }
+  .touch-mode .ammo-total { font-size: 9px; white-space: nowrap; }
+  .touch-mode .ammo-block > .label { display: none; }
+  .touch-mode .reload-track { width: 76px; height: 3px; margin: 4px auto 0; }
+  .touch-mode .score-block, .touch-mode .ability-status { display: none; }
+  .touch-mode #lookZone { left: 31%; top: calc(65px + var(--safe-top)); right: 0; bottom: 0; }
+  .touch-mode #joystick { left: calc(var(--hud-inset-left) + 2px); bottom: calc(18px + var(--safe-bottom)); width: 88px; height: 88px; }
+  .touch-mode .stick-ring { background-color: #0b263042; border-color: #9ad9e468; }
+  .touch-mode #stickKnob { width: 36px; height: 36px; background: #78c7da52; }
+  .touch-mode .touch-label { display: none; }
+  .touch-mode .fire-btn { right: calc(var(--hud-inset-right) + 2px); bottom: calc(18px + var(--safe-bottom)); width: 72px; height: 72px; font-size: 10px; background: radial-gradient(circle, #a858336b, #311f1dd9); }
+  .touch-mode .fire-symbol { font-size: 30px; }
+  .touch-mode .touch-action { width: 50px; height: 50px; min-width: 48px; min-height: 48px; background-color: #0a2331df; }
+  .touch-mode .touch-action > span { font-size: 23px; }
+  .touch-mode .touch-action small { font-size: 9px; line-height: 1.2; }
+  .touch-mode #dashButton { left: calc(var(--hud-inset-left) + 96px); right: auto; bottom: calc(24px + var(--safe-bottom)); }
+  .touch-mode #reloadButton { right: calc(var(--hud-inset-right) + 10px); bottom: calc(106px + var(--safe-bottom)); }
+  .touch-mode #abilityButton { right: calc(var(--hud-inset-right) + 90px); bottom: calc(22px + var(--safe-bottom)); width: 56px; height: 56px; }
+  .touch-mode #abilityButton > span { font-size: 25px; }
+  .touch-mode #abilityButton small { font-size: 9px; }
+  .touch-mode .weapon-switch { left: calc(50% + (var(--hud-inset-left) - var(--hud-inset-right)) / 2); bottom: calc(58px + var(--safe-bottom)); width: 132px; height: 48px; min-height: 48px; gap: 4px; background: #0b202de8; border-color: #a1c3d44d; }
+  .touch-mode .weapon-switch > span { font-size: 11px; line-height: 1.1; }
+  .touch-mode .weapon-switch > small { font-size: 10px; line-height: 1.1; color: #b2ccd9; }
+  .touch-mode .weapon-switch::after { height: 4px; }
+  .touch-mode .interact-button {
+    left: calc(var(--hud-inset-left) + 76px); bottom: calc(122px + var(--safe-bottom)); transform: none;
+    width: 152px; min-width: 0; min-height: 48px; padding: 8px 10px; font-size: 12px;
+  }
+  .touch-mode #toast { top: calc(max(6px, var(--safe-top)) + 73px); bottom: auto; max-width: min(340px, 52vw); font-size: 11px; padding: 8px 12px; }
+  .touch-mode #waveBanner { top: 32%; max-width: 60vw; padding: 10px 18px; }
+  .touch-mode .wave-title { font-size: 22px; }
+  .touch-mode .wave-subtitle { font-size: 10px; line-height: 1.4; margin-top: 5px; }
+
+  /* Every overlay keeps its heading and action reachable by vertical scrolling. */
+  .pause-panel {
+    width: min(760px, 100%); display: grid;
+    grid-template-columns: minmax(0, 1.25fr) minmax(180px, 1fr);
+    gap: 8px 22px; align-items: start;
+  }
+  .pause-panel > .eyebrow { grid-column: 1; grid-row: 1; }
+  .pause-panel > h2 { grid-column: 1; grid-row: 2; margin: 0; font-size: 25px; }
+  .pause-panel > .panel-copy { grid-column: 1; grid-row: 3; margin: 0 0 4px; font-size: 11px; }
+  .pause-panel > fieldset { grid-column: 1; grid-row: 4; margin: 0; }
+  .pause-panel legend { font-size: 11px; margin-bottom: 6px; }
+  .pause-panel .setting-description { font-size: 11px; min-height: 0; margin: 6px 0 0; }
+  .pause-panel > .graphics-setting { grid-column: 1; grid-row: 5; margin: 0; padding-top: 4px; }
+  .pause-panel > .actions { grid-column: 2; grid-row: 1 / 6; align-self: center; width: 100%; gap: 8px; }
+  .pause-panel .actions > button { flex: 0 0 auto; width: 100%; min-height: 48px; }
+  .pause-panel .actions > .text-btn { border: 1px solid #89adbd25; padding: 9px 6px; }
+  .pause-panel #exitButton { color: #ccaca1; }
+  .upgrade-panel { width: min(960px, 100%); }
+  .upgrade-panel .panel-copy { font-size: 11px; margin-bottom: 10px; }
+  .upgrade-grid { gap: 9px; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .upgrade-card { min-width: 0; min-height: 130px; padding: 12px; gap: 8px; }
+  .upgrade-icon { font-size: 22px; }
+  .upgrade-card strong { font-size: 14px; line-height: 1.15; }
+  .upgrade-card > span:last-child { font-size: 12px; line-height: 1.4; }
+  .next-sector { font-size: 11px; line-height: 1.4; margin-top: 12px; padding-top: 9px; gap: 8px; }
+  .arsenal-panel, .help-panel {
+    max-height: calc(100dvh - max(8px, var(--safe-top)) - max(8px, var(--safe-bottom)));
+    padding: 12px 14px; overflow: hidden;
+  }
+  .arsenal-heading, .help-heading { flex-shrink: 0; gap: 12px; }
+  .arsenal-heading h2, .help-heading h2 { font-size: 23px; margin: 4px 0 5px; }
+  .arsenal-heading .eyebrow, .help-heading .eyebrow { font-size: 8px; }
+  .arsenal-heading .icon-btn, .help-heading .icon-btn { width: 48px; height: 48px; min-height: 48px; }
+  .arsenal-hint { flex-shrink: 0; font-size: 11px; line-height: 1.35; margin: 4px 0 8px; }
+  .arsenal-grid { gap: 7px; padding: 2px; overflow-x: hidden; overflow-y: auto; overscroll-behavior: contain; }
+  .arsenal-card { min-width: 0; min-height: 132px; padding: 7px 9px; }
+  .arsenal-card canvas { height: 62px; flex-shrink: 0; }
+  .arsenal-card strong { font-size: 12px; line-height: 1.2; margin-bottom: 4px; }
+  .arsenal-tag { font-size: 8px; letter-spacing: 0; }
+  .arsenal-ammo { font-size: 10px; line-height: 1.2; padding-top: 5px; }
+  .arsenal-panel .panel-footnote { flex-shrink: 0; font-size: 10px; margin-top: 7px; }
+  .help-tabs { flex-shrink: 0; gap: 7px; margin-bottom: 9px; padding-bottom: 9px; }
+  .help-tabs button { font-size: 12px; padding: 7px; }
+  .help-body { overflow-x: hidden; overscroll-behavior: contain; }
+  .help-controls { gap: 6px 18px; }
+  .help-controls > div, .help-tips p { font-size: 12px; line-height: 1.45; }
+  .help-tips { gap: 12px; margin-top: 16px; }
+  .codex-card { min-width: 0; padding: 9px; }
+  .codex-card strong { font-size: 13px; }
+  .codex-card p, .weapon-codex .codex-card p { font-size: 11px; line-height: 1.4; }
+  .codex-card canvas { height: 80px; }
+  .weapon-codex canvas { height: 100px; }
+  .end-panel .result-grid { padding: 12px 0; margin: 14px 0; gap: 8px; }
+  .end-panel .result-grid strong { font-size: 23px; }
+  .end-panel .result-grid span { font-size: 8px; margin-top: 5px; }
+  .end-panel .record-message { font-size: 11px; margin-bottom: 12px; }
+
+  .debrief-panel { grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr); border-radius: 12px; }
+  .heroes-art { min-height: 230px; }
+  .heroes-art img { width: 100%; height: auto; max-height: none; margin: 40px 0 34px; object-fit: contain; }
+  .heroes-art-top { padding: 13px 14px; }
+  .heroes-art-top .live-mark { font-size: 7px; letter-spacing: .7px; }
+  .heroes-mark { font-size: 9px; letter-spacing: 1px; }
+  .heroes-caption { left: 16px; right: 16px; bottom: 13px; font-size: 11px; letter-spacing: 1px; }
+  .heroes-caption small { font-size: 7px; letter-spacing: .6px; }
+  .debrief-content { padding: 16px 18px 14px; }
+  .debrief-content h2 { font-size: 25px; margin: 7px 0; }
+  .debrief-summary { font-size: 11px; line-height: 1.45; margin-bottom: 11px; }
+  .hero-dialogue { gap: 10px; }
+  .hero-line { padding: 2px 0 2px 10px; }
+  .hero-line > div { gap: 8px; flex-wrap: wrap; }
+  .hero-line strong { font-size: 14px; }
+  .hero-line > div > span { font-size: 8px; letter-spacing: .6px; }
+  .hero-line p { font-size: 12px; line-height: 1.4; margin-top: 4px; }
+  .debrief-actions { margin-top: 12px; }
+  .debrief-actions .btn { min-height: 48px; font-size: 13px; }
+  .debrief-actions p { font-size: 9px; margin-top: 6px; }
+  .rotate-panel { padding: 10px 8px; }
+  .rotate-phone { width: 100px; height: 75px; margin-bottom: 12px; }
+  .rotate-panel h2 { font-size: 28px; margin: 9px 0; }
+  .rotate-panel > p { font-size: 12px; line-height: 1.5; margin-bottom: 16px; }
+}
+
+@media (orientation: landscape) and (max-height: 650px) and (max-width: 740px) {
+  .menu-intro .sector-route { display: none; }
+  .menu-intro { gap: 16px; }
+  .touch-mode { --identity-width: 88px; }
+  .touch-mode .hud-identity strong { font-size: 12px; }
+  .touch-mode .sector-display > strong { font-size: 13px; }
+  .touch-mode .sector-display > .label { font-size: 7px; }
+  .touch-mode .objective-panel > strong { font-size: 10px; }
+  .pause-panel { gap: 7px 16px; }
+  .pause-panel > h2 { font-size: 23px; }
+  .debrief-content { padding: 14px 15px 12px; }
+  .debrief-content h2 { font-size: 23px; }
+  .debrief-summary { margin-bottom: 10px; }
+}
+
+@media (orientation: landscape) and (max-height: 650px) and (max-width: 620px) {
+  .menu-topline { padding-left: max(12px, var(--safe-left)); padding-right: max(12px, var(--safe-right)); }
+  .menu-shell { padding-left: max(12px, var(--safe-left)); padding-right: max(12px, var(--safe-right)); }
+  .menu-intro { margin-bottom: 8px; }
+  .wordmark { font-size: 42px; }
+  .tagline { font-size: 16px; }
+  .loadout-panel { gap: 8px 14px; padding: 10px 12px; }
+  .class-choice { font-size: 10px; }
+  .class-detail p { font-size: 11px; }
+  .difficulty-choices button { font-size: 10px; }
+  .loadout-panel .menu-links .text-btn { font-size: 11px; }
+  .touch-mode .wave-track { gap: 2px; }
+  .touch-mode .wave-track i { width: 7px; }
+  .touch-mode .hud-top { gap: 8px; grid-template-columns: var(--identity-width) minmax(0, 1fr) 154px; }
+  .touch-mode .objective-panel { left: calc(var(--hud-inset-left) + var(--identity-width) + 8px); right: calc(var(--hud-inset-right) + 162px); }
+  .touch-mode .hud-bottom { width: min(192px, calc(100vw - var(--hud-inset-left) - var(--hud-inset-right) - 308px)); grid-template-columns: minmax(70px, .95fr) minmax(0, 1fr); gap: 10px; padding-left: 8px; padding-right: 8px; }
+  .touch-mode .boss-caption { font-size: 7px; }
+  .touch-mode .interact-button { width: 148px; font-size: 11px; }
+  .pause-panel { padding: 14px; grid-template-columns: minmax(0, 1.3fr) minmax(170px, 1fr); gap: 7px 14px; }
+  .pause-panel > h2 { font-size: 22px; }
+  .pause-panel .actions > .text-btn { font-size: 11px; }
+  .upgrade-card { padding: 10px; }
+  .upgrade-card strong { font-size: 13px; }
+  .upgrade-card > span:last-child { font-size: 11px; }
+  .next-sector { flex-wrap: wrap; gap: 3px 8px; }
+  .arsenal-panel, .help-panel { padding: 11px 12px; }
+  .arsenal-card { padding: 7px; min-height: 128px; }
+  .arsenal-card strong { font-size: 11px; }
+  .arsenal-card canvas { height: 58px; }
+  .arsenal-tag { font-size: 7px; }
+  .debrief-panel { grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); }
+  .debrief-content h2 { font-size: 22px; }
+  .heroes-art-top { padding: 12px 10px; }
+  .heroes-art-top .live-mark { font-size: 6px; letter-spacing: .4px; }
+  .heroes-caption { left: 12px; right: 12px; }
+}
+
 </style>
+  
+  
+  
   <script>window.__rubezhBooted=false;setTimeout(function(){if(!window.__rubezhBooted){var e=document.getElementById('loadError');if(e)e.classList.remove('hidden');}},15000);</script>
   
   
@@ -72,7 +415,7 @@
 <main id="app">
   <canvas id="world" tabindex="0" aria-label="Игровая арена. WASD — движение, мышь — прицел, пробел — огонь."></canvas>
   <section id="menu" class="screen menu-screen" aria-labelledby="gameTitle">
-    <header class="menu-topline"><span class="brand-kicker"><i></i> СВОИ / GAMES</span><span class="version">ГЕРОИ НА СВЯЗИ</span></header>
+    <header class="menu-topline"><span class="brand-kicker"><i></i> СВОИ / GAMES</span><span class="version">МОБИЛЬНАЯ ВЕРСИЯ</span></header>
     <div class="menu-shell">
       <div class="menu-intro">
         <p class="eyebrow">СТАНЦИЯ «РУБЕЖ» · АВАРИЙНЫЙ КАНАЛ</p>
@@ -90,18 +433,21 @@
         <fieldset><legend>Сложность</legend><div id="difficultyChoices" class="difficulty-choices" role="radiogroup" aria-label="Сложность перед стартом"></div><p id="difficultyDescription" class="setting-description"></p></fieldset>
         <div class="graphics-setting"><label for="qualitySelect">Графика</label><select id="qualitySelect"><option value="auto">Авто</option><option value="high">Высокая</option><option value="low">Экономная</option></select></div>
         <button class="btn primary start-btn" id="startButton">Начать операцию</button>
+        <p id="immersiveHint" class="immersive-hint">Поверни телефон. Погрузись в игру.</p>
         <div class="menu-links"><button class="text-btn" id="heroesButton">Герои истории</button><button class="text-btn" id="helpButton">Арсенал и управление</button></div>
+        <div class="install-actions"><button class="text-btn hidden" id="installButton">Установить игру</button><button class="text-btn hidden" id="updateButton">Обновить игру</button><span id="offlineStatus" class="offline-ready hidden" role="status">ГОТОВА БЕЗ СЕТИ</span></div>
+        <p id="installHint" class="setting-description hidden" role="status" aria-live="polite"></p>
         <div class="menu-record"><span>РЕКОРД ЭТОГО РЕЖИМА</span><strong id="menuBest">—</strong></div>
       </div>
     </div>
-    <footer class="menu-footer"><span>ИГРА В БРАУЗЕРЕ · БЕЗ УСТАНОВКИ</span><button class="text-btn" id="menuSound" aria-pressed="false">Звук включён</button></footer>
+    <footer class="menu-footer"><span>МАКАР ПРО · ОПЕРАЦИЯ «РУБЕЖ»</span><button class="text-btn" id="menuSound" aria-pressed="false">Звук включён</button></footer>
   </section>
 
   <div id="hud" class="hidden" aria-label="Показатели игрока">
     <div class="hud-top">
       <div class="hud-identity"><span class="label" id="hudClass">ШТУРМОВИК</span><strong>Макар про</strong><span id="hudDifficulty" class="difficulty-badge">Нормально</span></div>
       <div class="sector-display"><span class="label" id="sectorLabel">СЕКТОР 1 / 4</span><strong id="sectorName">Ангар</strong><div class="encounter-line"><span id="waveValue">ЭТАП 1 / 8</span><div id="waveTrack" class="wave-track" aria-hidden="true"></div></div></div>
-      <div class="hud-actions"><button class="icon-btn" id="soundButton" aria-label="Выключить звук" title="Звук">♪</button><button class="icon-btn" id="pauseButton" aria-label="Пауза" title="Пауза"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6 4h4v16H6zm8 0h4v16h-4z"/></svg></button></div>
+      <div class="hud-actions"><button class="icon-btn" id="fullscreenButton" aria-label="На весь экран" title="На весь экран"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 9V4h5m6 0h5v5M4 15v5h5m6 0h5v-5"/></svg></button><button class="icon-btn" id="soundButton" aria-label="Выключить звук" title="Звук">♪</button><button class="icon-btn" id="pauseButton" aria-label="Пауза" title="Пауза"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6 4h4v16H6zm8 0h4v16h-4z"/></svg></button></div>
     </div>
     <div class="objective-panel"><span class="label">ЗАДАЧА</span><strong id="objectiveText">Зачисти ангар</strong><span id="remainingValue">Противников: 0</span></div>
     <div class="radar-panel"><canvas id="minimap" width="168" height="168" aria-label="Карта сектора: положение героя и задачи"></canvas><span>ТАКТИЧЕСКАЯ КАРТА</span></div>
@@ -128,6 +474,17 @@
     <button id="weaponButton" class="weapon-switch" aria-label="Открыть арсенал"><span id="touchWeaponName">МИНИГАН</span><small id="weaponButtonState">АРСЕНАЛ</small></button>
     <button id="interactButton" class="interact-button hidden">Активировать</button>
   </div>
+
+  <section id="rotateScreen" class="screen hidden" role="dialog" aria-modal="true" aria-labelledby="rotateTitle">
+    <div class="rotate-panel">
+      <svg class="rotate-phone" viewBox="0 0 160 120" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><rect x="42" y="33" width="80" height="46" rx="8"/><path d="M113 53v7M28 66a48 48 0 0 1 77-46m-2-14 3 16-17 1M132 53a48 48 0 0 1-76 47m2 14-4-16 17-2"/></svg>
+      <span class="eyebrow">ГОРИЗОНТАЛЬНЫЙ РЕЖИМ</span>
+      <h2 id="rotateTitle" tabindex="-1">Поверни телефон.</h2>
+      <p>Бой приостановлен. Прогресс сохранён.<br>Больше обзора. Всё управление под пальцами.</p>
+      <button id="rotateFullscreenButton" class="btn primary">Попробовать полный экран</button>
+      <button id="rotatePortraitButton" class="text-btn wide">Продолжить вертикально</button>
+    </div>
+  </section>
 
   <section id="debriefScreen" class="screen hidden" role="dialog" aria-modal="true" aria-labelledby="debriefTitle" aria-describedby="debriefSummary">
     <div class="debrief-panel">
@@ -3196,6 +3553,9 @@ function initialize() {
   let helpFrom = 'menu', lastStatus = '', lastHud = 0, bannerTimer, toastTimer, shareTimer;
   let helpBuilt = false, arsenalBuilt = false, arsenalResume = false;
   let heroesPreview = false, upgradeNotBefore = 0;
+  let rotationPaused = false, portraitOverride = false;
+  let immersiveEpoch = 0, pendingFullscreen = 0, pendingLandscapeLock = 0;
+  let fullscreenWasActive = !!(document.fullscreenElement || document.webkitFullscreenElement);
   const classMeta = id => GAME_CONFIG.classes.find(item => item.id === id) || GAME_CONFIG.classes[0];
   const difficultyMeta = id => GAME_CONFIG.difficulties.find(item => item.id === id) || GAME_CONFIG.difficulties[1];
   const weaponMeta = id => GAME_CONFIG.weapons.find(item => item.id === id) || GAME_CONFIG.weapons[0];
@@ -3238,10 +3598,104 @@ function initialize() {
     $('fireButton').classList.remove('pressed');
   }
   function releaseMouse() { if (document.pointerLockElement) document.exitPointerLock?.(); }
-  function focusGame() { canvas.focus({ preventScroll: true }); }
+  function focusGame() { if (game.state.status === 'playing' && !rotationPaused) canvas.focus({ preventScroll: true }); }
   function updateBest() { const best = records[recordKey(settings.difficulty, settings.classId)] || 0; $('menuBest').textContent = best ? num(best) : '—'; }
   function resize() { renderer.resize(innerWidth, innerHeight, devicePixelRatio || 1); }
-  addEventListener('resize', resize); window.visualViewport?.addEventListener('resize', resize); resize();
+  resize();
+
+  const fullscreenElement = () => document.fullscreenElement || document.webkitFullscreenElement || null;
+  const isPortrait = () => innerHeight > innerWidth;
+  function syncFullscreenButton() {
+    const active = !!fullscreenElement(), available = !!(document.documentElement.requestFullscreen || document.documentElement.webkitRequestFullscreen);
+    const button = $('fullscreenButton'), label = active ? 'Выйти из полного экрана' : 'На весь экран';
+    if (button) { button.setAttribute('aria-label', label); button.setAttribute('aria-pressed', String(active)); button.title = available || active ? label : 'Полный экран недоступен в этом браузере'; button.disabled = !available && !active; }
+    if ($('rotateFullscreenButton')) $('rotateFullscreenButton').disabled = !available && !active;
+  }
+  function unlockOrientation() { try { window.screen?.orientation?.unlock?.(); } catch {} }
+  async function lockLandscapeAfterEntry() {
+    const requestId = pendingLandscapeLock;
+    if (!requestId || requestId !== immersiveEpoch || !fullscreenElement()) return;
+    pendingLandscapeLock = 0;
+    if (portraitOverride || typeof window.screen?.orientation?.lock !== 'function') return;
+    try { await window.screen.orientation.lock('landscape'); } catch {}
+    if (portraitOverride || (!fullscreenElement()) || (requestId !== immersiveEpoch && game.state.status === 'menu')) unlockOrientation();
+    handleViewportChange();
+  }
+  async function requestImmersive(auto = false) {
+    if ((auto && !touch) || pendingFullscreen) return false;
+    const root = document.documentElement, request = root.requestFullscreen || root.webkitRequestFullscreen;
+    if (!fullscreenElement() && typeof request !== 'function') { syncFullscreenButton(); return false; }
+    const requestId = ++immersiveEpoch;
+    pendingLandscapeLock = requestId;
+    if (!fullscreenElement()) {
+      pendingFullscreen = requestId;
+      try { await request.call(root, { navigationUI: 'hide' }); }
+      catch { if (pendingLandscapeLock === requestId) pendingLandscapeLock = 0; }
+      finally { if (pendingFullscreen === requestId) pendingFullscreen = 0; }
+    }
+    if (requestId !== immersiveEpoch) return false;
+    await lockLandscapeAfterEntry();
+    syncFullscreenButton(); handleViewportChange();
+    return !!fullscreenElement();
+  }
+  async function toggleFullscreen() {
+    resetInput(); sound.unlock();
+    if (!fullscreenElement()) { void requestImmersive(); return; }
+    immersiveEpoch++; pendingLandscapeLock = 0;
+    unlockOrientation();
+    // Pause before asking the browser to exit, including browsers with delayed change events.
+    pauseForInterruption();
+    try { const exit = document.exitFullscreen || document.webkitExitFullscreen; if (exit) await exit.call(document); } catch {}
+    syncFullscreenButton(); handleViewportChange();
+  }
+  function clearRotationState() {
+    rotationPaused = false; portraitOverride = false;
+    immersiveEpoch++; pendingLandscapeLock = 0;
+    $('rotateScreen')?.classList.add('hidden');
+  }
+  function enterRotationPause() {
+    if (!touch || portraitOverride || !isPortrait() || document.hidden || heroesPreview || game.state.status !== 'playing') return false;
+    rotationPaused = true; game.setPaused(true); resetInput(); releaseMouse(); sound.update(game.state);
+    return true;
+  }
+  function showRotationScreen() {
+    if (lastStatus === 'rotate') return;
+    lastStatus = 'rotate';
+    for (const id of ['menu', 'hud', 'touchControls', 'pauseScreen', 'upgradeScreen', 'endScreen', 'debriefScreen', 'helpScreen', 'arsenalScreen', 'waveBanner', 'toast', 'shareToast']) $(id)?.classList.add('hidden');
+    canvas.setAttribute('inert', ''); document.body.dataset.gameState = 'rotate';
+    $('rotateScreen').classList.remove('hidden');
+    $('rotateTitle').tabIndex = -1; $('rotateTitle').focus({ preventScroll: true });
+    syncFullscreenButton();
+  }
+  function resumeRotationPause() {
+    if (!rotationPaused || game.state.status !== 'paused' || document.hidden) return false;
+    rotationPaused = false; resetInput(); game.setPaused(false); lastStatus = '';
+    $('rotateScreen').classList.add('hidden'); syncScreens(); updateHud(); sound.update(game.state); focusGame();
+    return true;
+  }
+  function continuePortrait() {
+    if (!rotationPaused || game.state.status !== 'paused') return;
+    portraitOverride = true; immersiveEpoch++; pendingLandscapeLock = 0;
+    unlockOrientation(); sound.unlock(); resumeRotationPause();
+  }
+  function handleViewportChange() {
+    resize();
+    if (rotationPaused && !document.hidden && (!isPortrait() || portraitOverride)) resumeRotationPause();
+    else syncScreens();
+    updateHud();
+  }
+  function pauseForInterruption() {
+    resetInput(); arsenalResume = false;
+    pause();
+    if (!$('arsenalScreen').classList.contains('hidden')) $('arsenalHint').textContent = 'Бой на паузе. Затем нажми «Продолжить».';
+  }
+  function onFullscreenChange() {
+    const active = !!fullscreenElement(), exited = fullscreenWasActive && !active;
+    fullscreenWasActive = active;
+    if (exited) { immersiveEpoch++; pendingLandscapeLock = 0; unlockOrientation(); pauseForInterruption(); }
+    else if (active) void lockLandscapeAfterEntry();
+    syncFullscreenButton(); handleViewportChange();
+  }
 
   const classIcons = {
     assault: '<path d="M7 25V14a9 9 0 0 1 18 0v11l-9 4z"/><path d="M7 16h18M11 20h3m4 0h3M16 5V2"/>',
@@ -3300,19 +3754,31 @@ function initialize() {
   };
 
   function start() {
+    clearRotationState();
     heroesPreview = false; upgradeNotBefore = 0;
     resetInput(); helpFrom = 'menu'; $('helpScreen').classList.add('hidden'); $('arsenalScreen').classList.add('hidden'); arsenalResume = false;
-    sound.unlock(); sound.play('click');
+    sound.unlock(); sound.play('click'); void requestImmersive(true);
     game.start(Math.floor(Date.now() / 86400000), { difficulty: settings.difficulty, classId: settings.classId });
     lastStatus = ''; syncScreens(); updateHud(); focusGame();
-    if (touch) toast('Удерживай огонь. Кнопка оружия открывает арсенал.');
+    if (touch && game.state.status === 'playing') toast('Удерживай огонь. Кнопка оружия открывает арсенал.');
   }
-  function pause() { if (game.state.status === 'playing') { game.setPaused(true); resetInput(); releaseMouse(); syncScreens(); } sound.update(game.state); }
-  function resume() { if (game.state.status !== 'paused') return; game.setPaused(false); resetInput(); $('helpScreen').classList.add('hidden'); $('arsenalScreen').classList.add('hidden'); arsenalResume = false; syncScreens(); sound.unlock(); focusGame(); }
-  function menu() { heroesPreview = false; resetInput(); releaseMouse(); game.resetToMenu(); sound.update(game.state); $('helpScreen').classList.add('hidden'); $('arsenalScreen').classList.add('hidden'); arsenalResume = false; $('toast').classList.add('hidden'); lastStatus = ''; syncScreens(); }
+  function pause() {
+    const wasRotating = rotationPaused;
+    rotationPaused = false;
+    if (game.state.status === 'playing') { game.setPaused(true); resetInput(); releaseMouse(); syncScreens(); }
+    else if (wasRotating && game.state.status === 'paused') { resetInput(); lastStatus = ''; syncScreens(); }
+    sound.update(game.state);
+  }
+  function resume() {
+    if (game.state.status !== 'paused' || rotationPaused || document.hidden) return;
+    sound.unlock(); void requestImmersive(true);
+    game.setPaused(false); resetInput(); $('helpScreen').classList.add('hidden'); $('arsenalScreen').classList.add('hidden'); arsenalResume = false;
+    syncScreens(); updateHud(); focusGame();
+  }
+  function menu() { clearRotationState(); heroesPreview = false; resetInput(); releaseMouse(); game.resetToMenu(); sound.update(game.state); $('helpScreen').classList.add('hidden'); $('arsenalScreen').classList.add('hidden'); arsenalResume = false; $('toast').classList.add('hidden'); lastStatus = ''; syncScreens(); }
   function showHeroes(scene, preview = false) {
     resetInput(); releaseMouse(); sound.update(game.state);
-    for (const id of ['menu', 'hud', 'touchControls', 'pauseScreen', 'upgradeScreen', 'endScreen', 'helpScreen', 'arsenalScreen', 'waveBanner', 'toast']) $(id).classList.add('hidden');
+    for (const id of ['menu', 'hud', 'touchControls', 'pauseScreen', 'upgradeScreen', 'endScreen', 'helpScreen', 'arsenalScreen', 'rotateScreen', 'waveBanner', 'toast']) $(id).classList.add('hidden');
     $('debriefEyebrow').textContent = preview ? 'ПОЗЫВНЫЕ КОМАНДЫ' : scene.isFinal ? 'ОПЕРАЦИЯ ЗАВЕРШЕНА · 8 / 8' : `ЭТАП ${scene.wave} / ${game.state.maxWaves} ЗАВЕРШЁН`;
     $('debriefTitle').textContent = scene.title;
     $('debriefSummary').textContent = scene.summary;
@@ -3351,7 +3817,12 @@ function initialize() {
   }
   function syncScreens() {
     if (heroesPreview) return;
-    const s = game.state; if (lastStatus === s.status) return; lastStatus = s.status;
+    const s = game.state;
+    if (rotationPaused && s.status !== 'paused') rotationPaused = false;
+    if (s.status === 'playing') enterRotationPause();
+    if (rotationPaused && s.status === 'paused') { showRotationScreen(); return; }
+    $('rotateScreen').classList.add('hidden');
+    if (lastStatus === s.status) return; lastStatus = s.status;
     for (const id of ['menu', 'pauseScreen', 'upgradeScreen', 'endScreen', 'debriefScreen']) $(id).classList.add('hidden');
     $('hud').classList.toggle('hidden', s.status === 'menu' || s.status === 'debrief'); $('touchControls').classList.toggle('hidden', s.status !== 'playing');
     $('world').toggleAttribute('inert', s.status === 'debrief'); sound.update(s);
@@ -3416,7 +3887,17 @@ function initialize() {
     const s = game.state, p = s.player, weapon = weaponMeta(p.weaponId), role = classMeta(p.classId);
     $('hudClass').textContent = role.name.toUpperCase(); $('hudDifficulty').textContent = difficultyMeta(s.difficulty).name + (s.difficultyChanged ? ' *' : '');
     $('sectorLabel').textContent = `СЕКТОР ${s.sectorIndex + 1} / ${GAME_CONFIG.sectors.length}`; $('sectorName').textContent = (s.sectorName || '').replace(/^\d+\s*\/\s*/, '');
-    $('waveValue').textContent = `ЭТАП ${s.wave || 1} / ${s.maxWaves || 8}`; $('objectiveText').textContent = (s.objectiveText || 'Зачисти сектор').replace('E / «Действие»', touch ? 'кнопку терминала' : 'E');
+    $('waveValue').textContent = `ЭТАП ${s.wave || 1} / ${s.maxWaves || 8}`;
+    const fullObjective = (s.objectiveText || 'Зачисти сектор').replace('E / «Действие»', touch ? 'кнопку терминала' : 'E');
+    let objective = fullObjective;
+    if (touch && innerWidth > innerHeight && innerHeight <= 650) {
+      const objectives = s.objectives || [], threats = s.remaining ?? s.enemies.length;
+      const bossObjective = s.enemies.find(e => e.type === 'boss' && e.hp > 0);
+      if (objectives.length) objective = `${objectives[0].type === 'terminal' ? 'Терминалы' : 'Образцы'} ${objectives.filter(o => o.done).length}/${objectives.length} · врагов ${threats}`;
+      else if (bossObjective) objective = `Хранитель · фаза ${bossObjective.phase || 1} · врагов ${threats}`;
+      else objective = `Зачисти сектор · осталось ${threats}`;
+    }
+    $('objectiveText').textContent = objective; $('objectiveText').title = fullObjective;
     $('remainingValue').textContent = `Противников: ${s.remaining ?? s.enemies.length}`;
     $('healthNumber').textContent = Math.ceil(Math.max(0, p.hp)); $('healthFill').style.width = `${clamp(p.hp / p.maxHp * 100, 0, 100)}%`; $('healthFill').classList.toggle('danger', p.hp / p.maxHp < .3);
     const melee = weapon.kind === 'melee', mini = p.weaponId === 'minigun', heat = clamp(p.weaponHeat || 0, 0, 1);
@@ -3445,7 +3926,7 @@ function initialize() {
     $('waveTrack').querySelectorAll('i').forEach((el, i) => { el.classList.toggle('cleared', i < s.wave - 1); el.classList.toggle('active', i === s.wave - 1); });
     const target = (s.objectives || []).find(o => o.id === s.interactTarget && !o.done), canInteract = !!target && s.status === 'playing';
     $('interactPrompt').classList.toggle('hidden', !canInteract); $('interactButton').classList.toggle('hidden', !canInteract);
-    if (canInteract) { $('interactPrompt').textContent = `E — ${target.label || 'активировать терминал'}`; $('interactButton').textContent = target.label || 'Активировать терминал'; }
+    if (canInteract) { $('interactPrompt').textContent = touch ? target.label || 'Активировать терминал' : `E — ${target.label || 'активировать терминал'}`; $('interactButton').textContent = target.label || 'Активировать терминал'; }
     const boss = s.enemies.find(e => e.type === 'boss' && e.hp > 0); $('bossHud').classList.toggle('hidden', !boss || s.status === 'menu');
     if (boss) { const ratio = clamp(boss.hp / boss.maxHp, 0, 1), enraged = boss.phase === 2 || ratio < .5; $('bossFill').style.width = `${ratio * 100}%`; $('bossHud').classList.toggle('enraged', enraged); $('bossPhase').textContent = enraged ? 'ФАЗА II · ПЕРЕГРУЗКА' : 'ФАЗА I · БРОНЯ'; }
     if (s.status !== 'menu') drawMinimap(s);
@@ -3476,7 +3957,7 @@ function initialize() {
     for (const [id, name, description] of enemyDescriptions) codexCard('enemyCards', name, description, renderer.sprites?.[id]);
   }
   function selectHelp(id) { document.querySelectorAll('[data-help]').forEach(b => b.setAttribute('aria-selected', String(b.dataset.help === id))); for (const section of ['controls', 'weapons', 'enemies']) $(`help-${section}`).classList.toggle('hidden', section !== id); }
-  function openHelp() { helpFrom = game.state.status === 'menu' ? 'menu' : 'paused'; if (game.state.status === 'playing') pause(); $('pauseScreen').classList.add('hidden'); $('helpScreen').classList.remove('hidden'); buildHelp(); selectHelp('controls'); }
+  function openHelp() { if (rotationPaused || heroesPreview || !['menu', 'playing', 'paused'].includes(game.state.status)) return; helpFrom = game.state.status === 'menu' ? 'menu' : 'paused'; if (game.state.status === 'playing') pause(); $('pauseScreen').classList.add('hidden'); $('helpScreen').classList.remove('hidden'); buildHelp(); selectHelp('controls'); }
   function closeHelp() { $('helpScreen').classList.add('hidden'); if (helpFrom === 'paused') $('pauseScreen').classList.remove('hidden'); }
   const weaponTags = { knife: 'БЛИЖНИЙ БОЙ', torch: 'ПОДЖОГ И ВЗРЫВ', minigun: 'РАСКРУТКА · НАГРЕВ', rpg: 'РАКЕТА · ПЛОЩАДЬ', pulse: 'АВТОМАТИЧЕСКОЕ', scatter: 'БЛИЖНЯЯ ДИСТАНЦИЯ', rail: 'ПРОБИТИЕ ЦЕЛЕЙ' };
   function takeArsenalWeapon(id) {
@@ -3499,7 +3980,7 @@ function initialize() {
     }
   }
   function openArsenal() {
-    if (!['playing', 'paused'].includes(game.state.status) || !$('helpScreen').classList.contains('hidden')) return;
+    if (rotationPaused || !['playing', 'paused'].includes(game.state.status) || !$('helpScreen').classList.contains('hidden')) return;
     arsenalResume = game.state.status === 'playing';
     if (arsenalResume) pause(); else resetInput();
     buildArsenal(); $('pauseScreen').classList.add('hidden'); $('arsenalScreen').classList.remove('hidden');
@@ -3529,10 +4010,27 @@ function initialize() {
   $('closeHelpButton').onclick = closeHelp; $('soundButton').onclick = toggleSound; $('menuSound').onclick = toggleSound;
   $('openArsenalButton').onclick = openArsenal; $('pauseArsenalButton').onclick = openArsenal; $('closeArsenalButton').onclick = closeArsenal;
   $('heroesButton').onclick = openHeroesPreview; $('continueDebriefButton').onclick = continueHeroes;
+  $('fullscreenButton').onclick = toggleFullscreen;
+  $('rotateFullscreenButton').onclick = () => { if (rotationPaused) { resetInput(); sound.unlock(); void requestImmersive(); } };
+  $('rotatePortraitButton').onclick = continuePortrait;
   if (touch) $('menuHint').textContent = 'Левый стик — движение · справа — прицел и огонь';
 
   addEventListener('keydown', e => {
     if (e.code === 'Enter' && e.repeat) { e.preventDefault(); return; }
+    if (rotationPaused) {
+      if (e.ctrlKey || e.metaKey || e.altKey) return;
+      e.preventDefault();
+      const buttons = [$('rotateFullscreenButton'), $('rotatePortraitButton')].filter(b => b && !b.disabled);
+      if (e.code === 'Tab' && buttons.length) {
+        const index = buttons.indexOf(document.activeElement);
+        const next = index < 0 ? (e.shiftKey ? buttons.length - 1 : 0) : (index + (e.shiftKey ? -1 : 1) + buttons.length) % buttons.length;
+        buttons[next].focus({ preventScroll: false });
+      } else if (!e.repeat && ['Enter', 'Space'].includes(e.code)) {
+        const selected = buttons.includes(document.activeElement) ? document.activeElement : buttons[0];
+        selected?.click();
+      }
+      return;
+    }
     if (heroesPreview || game.state.status === 'debrief') {
       if (e.code === 'Tab') { e.preventDefault(); $('continueDebriefButton').focus({ preventScroll: false }); }
       if (e.code === 'Enter') { e.preventDefault(); if (!e.repeat) continueHeroes(); }
@@ -3540,6 +4038,7 @@ function initialize() {
       return;
     }
     if (e.target instanceof HTMLInputElement || e.target instanceof HTMLSelectElement || e.target instanceof HTMLTextAreaElement) return;
+    if (e.target instanceof HTMLButtonElement && ['Enter', 'Space'].includes(e.code)) return;
     if (e.code === 'Escape' && !e.repeat) { if (!$('arsenalScreen').classList.contains('hidden')) closeArsenal(); else if (!$('helpScreen').classList.contains('hidden')) closeHelp(); else if (game.state.status === 'playing') pause(); else if (game.state.status === 'paused') resume(); return; }
     if (e.code === 'KeyB' && !e.repeat) { if (!$('arsenalScreen').classList.contains('hidden')) closeArsenal(); else openArsenal(); return; }
     if (!$('arsenalScreen').classList.contains('hidden') && /^Digit[1-7]$/.test(e.code)) {
@@ -3547,7 +4046,8 @@ function initialize() {
     }
     if (e.code === 'Enter' && game.state.status === 'menu' && $('helpScreen').classList.contains('hidden') && !(e.target instanceof HTMLButtonElement)) { e.preventDefault(); start(); return; }
     if (game.state.status !== 'playing') return;
-    if (['Space', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Tab'].includes(e.code)) e.preventDefault();
+    if (e.code === 'Tab') { e.preventDefault(); pause(); $('resumeButton').focus({ preventScroll: true }); return; }
+    if (['Space', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].includes(e.code)) e.preventDefault();
     keys.add(e.code); if (e.repeat) return;
     if (e.code === 'Space') queuedFire = true;
     if (e.code === 'KeyR') queuedReload = true;
@@ -3558,8 +4058,16 @@ function initialize() {
     if (/^Digit[1-7]$/.test(e.code)) { const weapon = GAME_CONFIG.weapons[Number(e.code.slice(-1)) - 1]; if (weapon) game.selectWeapon(weapon.id); queuedFire = false; }
   });
   addEventListener('keyup', e => keys.delete(e.code));
-  addEventListener('blur', () => { resetInput(); pause(); });
-  document.addEventListener('visibilitychange', () => { if (document.hidden) { resetInput(); pause(); } });
+  addEventListener('blur', pauseForInterruption);
+  addEventListener('pagehide', pauseForInterruption);
+  document.addEventListener('visibilitychange', () => { if (document.hidden) pauseForInterruption(); else handleViewportChange(); });
+  addEventListener('resize', handleViewportChange);
+  addEventListener('orientationchange', handleViewportChange);
+  window.visualViewport?.addEventListener('resize', handleViewportChange);
+  window.screen?.orientation?.addEventListener?.('change', handleViewportChange);
+  document.addEventListener('fullscreenchange', onFullscreenChange);
+  document.addEventListener('webkitfullscreenchange', onFullscreenChange);
+  document.addEventListener('fullscreenerror', syncFullscreenButton);
   function capture(element, id) { try { element.setPointerCapture?.(id); } catch {} }
   canvas.addEventListener('contextmenu', e => e.preventDefault());
   canvas.addEventListener('pointerdown', e => {
@@ -3605,12 +4113,13 @@ function initialize() {
     } catch (error) { if (error?.name !== 'AbortError') notice('Поделиться сейчас не получилось. Ссылка — в адресной строке.'); }
   }
   $('shareButton').onclick = share;
-  syncSettings(); updateSound(); syncScreens(); updateHud();
+  syncSettings(); updateSound(); syncScreens(); updateHud(); syncFullscreenButton();
   window.__rubezhBooted = true;
   let previous = performance.now();
   function frame(now) {
     try {
       const dt = Math.min(.04, Math.max(0, (now - previous) / 1000)); previous = now;
+      if (game.state.status === 'playing') enterRotationPause();
       const input = {
         forward: (keys.has('KeyW') || keys.has('ArrowUp') ? 1 : 0) - (keys.has('KeyS') || keys.has('ArrowDown') ? 1 : 0) - joy.y,
         strafe: (keys.has('KeyD') ? 1 : 0) - (keys.has('KeyA') ? 1 : 0) + joy.x,
