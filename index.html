@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#071018">
-  <meta name="description" content="РУБЕЖ: протокол выживания. Макар про, четыре сектора станции, три вида оружия, боевые навыки и четыре уровня сложности.">
+  <meta name="description" content="РУБЕЖ: протокол выживания. Макар про, четыре сектора станции, нож, факел, миниган, РПГ и боевые навыки и четыре уровня сложности.">
   <title>РУБЕЖ — протокол выживания</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23071018'/%3E%3Cpath d='M17 49V15h21l10 10v12H29v12zm12-23v7h9v-7z' fill='%23ff8b57'/%3E%3C/svg%3E">
   <style>
@@ -28,6 +28,12 @@
 @media(max-width:740px) and (orientation:portrait){.menu-topline{padding-top:16px}.menu-shell{padding-top:18px}.menu-intro>.eyebrow,.menu-intro>.description{display:none}.wordmark{font-size:76px;margin:0;line-height:1}.tagline{font-size:20px;margin:8px 0}.sector-route{margin:12px 0}.loadout-panel{margin-top:16px}.class-detail{padding-top:10px;padding-bottom:12px}.menu-footer{margin-top:0}.touch-mode .hud-actions .icon-btn{width:48px;min-height:48px}}
 @media(max-height:650px) and (orientation:landscape){.touch-mode .hud-actions .icon-btn{width:48px;min-height:48px}.touch-mode .weapon-switch{height:48px}.touch-mode .interact-button{min-height:48px}}
 
+/* V4 arsenal: instant selection, clear melee and minigun states. */
+.weapon-slots{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:3px}.weapon-slots button{min-width:0;min-height:32px;padding:5px 0;font:700 12px monospace;line-height:1}.weapon-slots #openArsenalButton{color:var(--cyan);border-color:#69e0dc66}.ammo-block.melee .ammo-total{display:none}.weapon-status{display:block;color:#a8c9cd;font:700 10px/1.4 monospace;margin:5px 0 2px;min-height:14px;letter-spacing:.3px}.weapon-status.danger{color:#ff835d}.weapon-heat-track{height:3px;background:#28404d;max-width:170px;margin:5px auto 0;overflow:hidden}.weapon-heat-track i{display:block;height:100%;width:0;background:linear-gradient(90deg,#ffe4a0,#ff964f,#ff5e4d)}.weapon-heat-track.danger i{background:#ff6b4c}.touch-mode #weaponStatus,.touch-mode #weaponHeatTrack{display:none!important}.touch-action.inactive{opacity:.28;pointer-events:none}.weapon-switch{overflow:hidden}.weapon-switch:after{content:'';position:absolute;bottom:0;left:0;height:3px;width:var(--weapon-heat,0%);background:linear-gradient(90deg,#fbd680,#ff6d43);pointer-events:none}.weapon-switch.overheated,.fire-btn.overheated{border-color:#ff694c;color:#ffb99f;background:#612619bc}.weapon-switch small{position:relative;z-index:1}.fire-btn.overheated #fireLabel{font-size:8px;letter-spacing:0}
+#arsenalScreen{z-index:145;padding:24px}.arsenal-panel{width:min(920px,100%);max-height:calc(100dvh - 48px);display:flex;flex-direction:column;padding:26px}.arsenal-heading{display:flex;align-items:start;justify-content:space-between;gap:14px}.arsenal-heading h2{margin:8px 0 10px;font-size:32px}.arsenal-heading .icon-btn{flex-shrink:0;font:32px Arial}.arsenal-hint{font-size:13px;color:#93acbc;line-height:1.5;margin:0 0 16px}.arsenal-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;overflow:auto;min-height:0;touch-action:pan-y;scrollbar-color:#466575 transparent;padding:2px}.arsenal-card{position:relative;display:flex;flex-direction:column;align-items:stretch;text-align:left;background:linear-gradient(140deg,#1b3544,#0a1a26);border:1px solid #6f9bb23b;border-radius:10px;padding:10px 12px;min-height:206px;transition:border-color .15s,background .15s}.arsenal-card:hover{border-color:#91d8db9c}.arsenal-card.selected{border-color:#71e2da;background:linear-gradient(140deg,#1d494d,#0c2330);box-shadow:inset 0 0 0 1px #71e2da50}.arsenal-key{position:absolute;left:10px;top:10px;color:#ffb584;font:700 11px monospace;border:1px solid #ac795652;border-radius:3px;min-width:19px;text-align:center;padding:2px}.arsenal-card canvas{display:block;object-fit:contain;width:100%;height:100px;margin:0 0 7px;background:radial-gradient(ellipse,#4b829722,transparent 70%)}.arsenal-card strong{font-size:14px;line-height:1.3;color:#e3f0f3;margin-bottom:5px}.arsenal-tag{font:700 8px/1.4 monospace;letter-spacing:.4px;color:#7dcac6}.arsenal-ammo{font:11px/1.3 monospace;color:#93adbb;margin-top:auto;padding-top:9px}.arsenal-panel .panel-footnote{margin-top:14px}
+@media(max-width:740px) and (orientation:portrait){#arsenalScreen{padding:12px}.arsenal-panel{padding:18px 14px;max-height:calc(100dvh - 24px)}.arsenal-heading h2{font-size:25px;margin-bottom:8px}.arsenal-heading .eyebrow{font-size:9px;letter-spacing:.7px}.arsenal-hint{font-size:12px;margin-bottom:12px}.arsenal-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.arsenal-card{min-height:156px;padding:8px 10px}.arsenal-card canvas{height:75px;margin-bottom:4px}.arsenal-card strong{font-size:12px;margin-bottom:3px}.arsenal-tag{font-size:7px;letter-spacing:0}.arsenal-ammo{font-size:10px;padding-top:6px}.arsenal-panel .panel-footnote{font-size:10px;margin-top:10px}}
+@media(max-height:650px) and (orientation:landscape){#arsenalScreen{padding:12px}.arsenal-panel{padding:16px;max-height:calc(100dvh - 24px)}.arsenal-heading h2{font-size:23px;margin:4px 0 6px}.arsenal-heading .eyebrow{font-size:9px}.arsenal-hint{margin-bottom:10px;font-size:12px}.arsenal-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.arsenal-card{min-height:151px;padding:7px 10px}.arsenal-card canvas{height:70px;margin-bottom:3px}.arsenal-card strong{font-size:12px}.arsenal-ammo{font-size:10px;padding-top:4px}.arsenal-panel .panel-footnote{font-size:10px;margin-top:8px}.weapon-status{font-size:9px}}
+
 </style>
   <script>window.__rubezhBooted=false;setTimeout(function(){if(!window.__rubezhBooted){var e=document.getElementById('loadError');if(e)e.classList.remove('hidden');}},15000);</script>
   
@@ -37,7 +43,7 @@
 <main id="app">
   <canvas id="world" tabindex="0" aria-label="Игровая арена. WASD — движение, мышь — прицел, пробел — огонь."></canvas>
   <section id="menu" class="screen menu-screen" aria-labelledby="gameTitle">
-    <header class="menu-topline"><span class="brand-kicker"><i></i> СВОИ / GAMES</span><span class="version">ПРОТОКОЛ ВЫЖИВАНИЯ</span></header>
+    <header class="menu-topline"><span class="brand-kicker"><i></i> СВОИ / GAMES</span><span class="version">НОВЫЙ АРСЕНАЛ</span></header>
     <div class="menu-shell">
       <div class="menu-intro">
         <p class="eyebrow">СТАНЦИЯ «РУБЕЖ» · АВАРИЙНЫЙ КАНАЛ</p>
@@ -45,7 +51,7 @@
         <p class="tagline">Доберись до ядра.</p>
         <p class="description">Ты — <strong>Макар про.</strong> Станция захвачена боевыми машинами. Выбирай снаряжение, используй укрытия и пробивайся через четыре сектора.</p>
         <div class="sector-route" id="sectorRoute" aria-label="Маршрут по станции"></div>
-        <div class="menu-features"><span>3 вида оружия</span><span>Активные навыки</span><span>8 боевых этапов</span></div>
+        <div class="menu-features"><span>7 видов оружия</span><span>Активные навыки</span><span>8 боевых этапов</span></div>
         <p class="controls-hint" id="menuHint">WASD — движение · мышь — прицел · F — навык</p>
       </div>
       <div class="loadout-panel">
@@ -72,33 +78,35 @@
     <div class="radar-panel"><canvas id="minimap" width="168" height="168" aria-label="Карта сектора: положение героя и задачи"></canvas><span>ТАКТИЧЕСКАЯ КАРТА</span></div>
     <div id="bossHud" class="boss-hud hidden"><div class="boss-caption"><span>ХРАНИТЕЛЬ ЯДРА</span><span id="bossPhase">БРОНЯ АКТИВНА</span></div><div class="boss-track"><i id="bossFill"></i></div></div>
     <div class="hud-bottom">
-      <div class="vitals"><span class="label">БРОНЯ <b id="healthNumber">100</b></span><div class="health-track"><i id="healthFill"></i></div><div id="weaponSlots" class="weapon-slots" aria-label="Выбор оружия"></div></div>
-      <div class="ammo-block"><span id="ammoCurrent" class="ammo-current">24</span><span class="ammo-total"> / <span id="ammoTotal">24</span></span><span id="reloadLabel" class="label">ИМПУЛЬСНЫЙ КАРАБИН</span><div class="reload-track"><i id="reloadFill"></i></div></div>
+      <div class="vitals"><span class="label">БРОНЯ <b id="healthNumber">100</b></span><div class="health-track"><i id="healthFill"></i></div><div id="weaponSlots" class="weapon-slots" aria-label="Выбор оружия"><button id="openArsenalButton" aria-label="Открыть арсенал" title="B — арсенал">B</button></div></div>
+      <div class="ammo-block"><span id="ammoCurrent" class="ammo-current">24</span><span class="ammo-total"> / <span id="ammoTotal">24</span></span><span id="reloadLabel" class="label">ОРУЖИЕ</span><span id="weaponStatus" class="weapon-status"></span><div id="weaponHeatTrack" class="weapon-heat-track hidden"><i id="weaponHeatFill"></i></div><div class="reload-track"><i id="reloadFill"></i></div></div>
       <div class="ability-status"><span class="label" id="abilityLabel">ПЕРЕГРУЗКА</span><strong id="abilityStatus">ГОТОВ</strong><div class="ability-track"><i id="abilityFill"></i></div><span class="ability-key">F — применить</span></div>
       <div class="score-block"><span class="label">ОЧКИ</span><strong id="scoreValue">0</strong><span id="comboValue"></span></div>
     </div>
     <div id="waveBanner" class="hidden"><div class="wave-title"></div><div class="wave-subtitle"></div></div>
     <div id="toast" class="hidden" role="status" aria-live="polite"></div>
     <div id="interactPrompt" class="hidden">E — взаимодействовать</div>
-    <div id="desktopHint">WASD · Shift — рывок · R — заряд · Q / 1 2 3 — оружие · F — навык · E — задача</div>
+    <div id="desktopHint">WASD · Shift — рывок · R — заряд · 1–7 — оружие · B — арсенал · F — навык · E — задача</div>
   </div>
 
   <div id="touchControls" class="hidden" aria-label="Сенсорное управление">
     <div id="lookZone" aria-label="Проведи пальцем для поворота"></div>
     <div id="joystick" aria-label="Стик движения"><div class="stick-ring"><span id="stickKnob"></span></div><span class="touch-label">ДВИЖЕНИЕ</span></div>
-    <button id="fireButton" class="fire-btn" aria-label="Огонь, удерживай для стрельбы"><span class="fire-symbol" aria-hidden="true">⊕</span><span>ОГОНЬ</span></button>
+    <button id="fireButton" class="fire-btn" aria-label="Огонь, удерживай для стрельбы"><span class="fire-symbol" aria-hidden="true">⊕</span><span id="fireLabel">ОГОНЬ</span></button>
     <button id="dashButton" class="touch-action" aria-label="Рывок"><span aria-hidden="true">»</span><small>РЫВОК</small></button>
     <button id="reloadButton" class="touch-action" aria-label="Перезарядить"><span aria-hidden="true">↻</span><small>ЗАРЯД</small></button>
     <button id="abilityButton" class="touch-action ability-button" aria-label="Применить навык"><span aria-hidden="true">◈</span><small>НАВЫК</small></button>
-    <button id="weaponButton" class="weapon-switch" aria-label="Сменить оружие"><span id="touchWeaponName">КАРАБИН</span><small>СМЕНИТЬ</small></button>
+    <button id="weaponButton" class="weapon-switch" aria-label="Открыть арсенал"><span id="touchWeaponName">МИНИГАН</span><small id="weaponButtonState">АРСЕНАЛ</small></button>
     <button id="interactButton" class="interact-button hidden">Активировать</button>
   </div>
 
   <section id="upgradeScreen" class="screen hidden" aria-labelledby="upgradeTitle"><div class="panel upgrade-panel"><span class="eyebrow" id="upgradeEyebrow">ЭТАП ЗАВЕРШЁН</span><h2 id="upgradeTitle">Собери свой арсенал.</h2><p class="panel-copy" id="upgradeCopy">Выбери один модуль. Усиления действуют до конца операции.</p><div id="upgradeChoices" class="upgrade-grid"></div><div id="nextSector" class="next-sector"></div><p class="panel-footnote">Игра на паузе. Выбери модуль, чтобы продолжить.</p></div></section>
 
-  <section id="pauseScreen" class="screen hidden" aria-labelledby="pauseTitle"><div class="panel pause-panel"><span class="eyebrow">ТАКТИЧЕСКАЯ ПАУЗА</span><h2 id="pauseTitle">Переведи дыхание.</h2><p class="panel-copy" id="pauseLocation"></p><fieldset><legend>Сложность текущего боя</legend><div id="pauseDifficultyChoices" class="difficulty-choices" role="radiogroup" aria-label="Сложность текущего боя"></div><p id="pauseDifficultyDescription" class="setting-description"></p></fieldset><div class="graphics-setting"><label for="pauseQualitySelect">Графика</label><select id="pauseQualitySelect"><option value="auto">Авто</option><option value="high">Высокая</option><option value="low">Экономная</option></select></div><div class="actions vertical"><button id="resumeButton" class="btn primary">Продолжить</button><button id="pauseHelpButton" class="btn secondary">Арсенал и управление</button><button id="exitButton" class="text-btn">Завершить заход</button></div></div></section>
+  <section id="pauseScreen" class="screen hidden" aria-labelledby="pauseTitle"><div class="panel pause-panel"><span class="eyebrow">ТАКТИЧЕСКАЯ ПАУЗА</span><h2 id="pauseTitle">Переведи дыхание.</h2><p class="panel-copy" id="pauseLocation"></p><fieldset><legend>Сложность текущего боя</legend><div id="pauseDifficultyChoices" class="difficulty-choices" role="radiogroup" aria-label="Сложность текущего боя"></div><p id="pauseDifficultyDescription" class="setting-description"></p></fieldset><div class="graphics-setting"><label for="pauseQualitySelect">Графика</label><select id="pauseQualitySelect"><option value="auto">Авто</option><option value="high">Высокая</option><option value="low">Экономная</option></select></div><div class="actions vertical"><button id="resumeButton" class="btn primary">Продолжить</button><button id="pauseArsenalButton" class="btn secondary">Выбрать оружие</button><button id="pauseHelpButton" class="text-btn">Арсенал и управление</button><button id="exitButton" class="text-btn">Завершить заход</button></div></div></section>
 
-  <section id="helpScreen" class="screen hidden" aria-labelledby="helpTitle"><div class="panel help-panel"><div class="help-heading"><div><span class="eyebrow">БОЕВОЙ ТЕРМИНАЛ</span><h2 id="helpTitle">Знай своё преимущество.</h2></div><button id="closeHelpButton" class="icon-btn" aria-label="Закрыть инструктаж">×</button></div><div class="help-tabs" role="tablist" aria-label="Разделы инструктажа"><button role="tab" aria-selected="true" data-help="controls">Управление</button><button role="tab" aria-selected="false" data-help="weapons">Арсенал</button><button role="tab" aria-selected="false" data-help="enemies">Противники</button></div><div class="help-body"><div id="help-controls" class="help-section"><div id="helpControls" class="help-controls"></div><div class="help-tips"><p><strong>Используй укрытия.</strong> Линия прицеливания снайпера и вспышка подрывника дают время уйти.</p><p><strong>Меняй оружие под дистанцию.</strong> Дробовик работает вблизи, рельсотрон — по линии целей. Q или кнопка «Сменить».</p><p><strong>Выполняй задачу сектора.</strong> Терминалы нужно активировать вблизи; образцы — подобрать. Цели отмечены на карте.</p><p><strong>Навык — часть боя.</strong> Не береги его до последней секунды: он восстанавливается после применения.</p></div></div><div id="help-weapons" class="help-section hidden"><div id="weaponCards" class="codex-grid weapon-codex"></div></div><div id="help-enemies" class="help-section hidden"><div id="enemyCards" class="codex-grid"></div></div></div></div></section>
+  <section id="arsenalScreen" class="screen hidden" role="dialog" aria-modal="true" aria-labelledby="arsenalTitle"><div class="panel arsenal-panel"><div class="arsenal-heading"><div><span class="eyebrow">СНАРЯЖЕНИЕ МАКАРА ПРО</span><h2 id="arsenalTitle">Выбери оружие.</h2></div><button id="closeArsenalButton" class="icon-btn" aria-label="Закрыть арсенал">×</button></div><p id="arsenalHint" class="arsenal-hint">Бой на паузе. Выбери оружие — и продолжай.</p><div id="arsenalChoices" class="arsenal-grid"></div><p class="panel-footnote">Нож и факел — без патронов. Все семь видов доступны сразу.</p></div></section>
+
+  <section id="helpScreen" class="screen hidden" aria-labelledby="helpTitle"><div class="panel help-panel"><div class="help-heading"><div><span class="eyebrow">БОЕВОЙ ТЕРМИНАЛ</span><h2 id="helpTitle">Знай своё преимущество.</h2></div><button id="closeHelpButton" class="icon-btn" aria-label="Закрыть инструктаж">×</button></div><div class="help-tabs" role="tablist" aria-label="Разделы инструктажа"><button role="tab" aria-selected="true" data-help="controls">Управление</button><button role="tab" aria-selected="false" data-help="weapons">Арсенал</button><button role="tab" aria-selected="false" data-help="enemies">Противники</button></div><div class="help-body"><div id="help-controls" class="help-section"><div id="helpControls" class="help-controls"></div><div class="help-tips"><p><strong>Используй укрытия.</strong> Линия прицеливания снайпера и вспышка подрывника дают время уйти.</p><p><strong>Меняй оружие под дистанцию.</strong> Дробовик работает вблизи, рельсотрон — по линии целей. 1–7, B или кнопка оружия на телефоне.</p><p><strong>Выполняй задачу сектора.</strong> Терминалы нужно активировать вблизи; образцы — подобрать. Цели отмечены на карте.</p><p><strong>Факел: подожги и отойди.</strong> Удар вблизи запускает горение, затем цель взрывается. Пламя не проходит через стены.</p><p><strong>Миниган любит очереди.</strong> Удерживай огонь для раскрутки. Отпускай между очередями, чтобы стволы остывали.</p><p><strong>РПГ работает по группе.</strong> Ракета летит до цели или стены и взрывается. Следи за укрытиями.</p><p><strong>Навык — часть боя.</strong> Не береги его до последней секунды: он восстанавливается после применения.</p></div></div><div id="help-weapons" class="help-section hidden"><div id="weaponCards" class="codex-grid weapon-codex"></div></div><div id="help-enemies" class="help-section hidden"><div id="enemyCards" class="codex-grid"></div></div></div></div></section>
 
   <section id="endScreen" class="screen hidden" aria-labelledby="endTitle"><div class="panel end-panel"><span class="eyebrow" id="endEyebrow">СИГНАЛ ПРЕРВАН</span><h2 id="endTitle">Ещё один заход?</h2><p class="panel-copy" id="endCopy"></p><div class="result-grid"><div><strong id="endScore">0</strong><span>ОЧКОВ</span></div><div><strong id="endWave">1/8</strong><span>ЭТАП</span></div><div><strong id="endKills">0</strong><span>ПРОТИВНИКОВ</span></div><div><strong id="endTime">0:00</strong><span>ВРЕМЯ</span></div></div><p id="recordMessage" class="record-message"></p><div class="actions"><button id="restartButton" class="btn primary">Новая операция</button><button id="shareButton" class="btn secondary">Поделиться</button></div><button id="endMenuButton" class="text-btn wide">Изменить снаряжение</button><p class="panel-footnote">Рекорд сохраняется на этом устройстве.</p></div></section>
   <div id="shareToast" class="hidden" role="status" aria-live="polite"></div>
@@ -1256,13 +1264,222 @@ function railWeapon(){
   line(c,304,433,356,401,accent,2.8);scratches(c,body,51);scratches(c,upper,52);return out;
 }
 
+function toolHand(c,x,y,angle,accent,front=false){
+  // A one-handed grip is built in the tool's local axis, separately from its shaft.
+  c.save();c.translate(x,y);c.rotate(angle);
+  if(!front){
+    const sleeve=[[-37,28],[33,27],[61,83],[71,166],[-54,166],[-53,85]];
+    plate(c,sleeve,gradient(c,-42,38,61,163,['#516b75','#213d4d','#0d2332']),'#8fa6ad','#071824',2);
+    plate(c,[[-39,58],[27,52],[43,82],[47,143],[-40,152],[-48,103]],steel(c,-41,61,88,96,'#a9b8ba','#1c374a'),'#b6c7c7','#0c2332',2);
+    plate(c,[[-31,78],[20,70],[31,93],[30,130],[-30,139],[-36,112]],gradient(c,-31,75,31,135,['#516a74','#243d4e','#142d3e']),'#758e9b');
+    for(let i=0;i<5;i++){line(c,-25,93+i*7,19,88+i*7,'#102634',3);line(c,-24,92+i*7,18,87+i*7,'#8da0a6',.7);}
+    line(c,-38,75,-40,112,accent,2.2);line(c,-35,75,-37,108,'#d7e7d8',.6);
+    for(const[a,b]of[[-36,67],[27,61],[-32,140],[35,132]])bolt(c,a,b,2.3);
+    plate(c,[[-40,25],[31,20],[39,53],[-38,61],[-47,43]],'#152d3c','#829da7','#071926',1.8);
+    for(let i=0;i<5;i++)line(c,-34,32+i*5,29,27+i*5,'#081e2d',2.4);
+    c.save();c.translate(2,132);c.rotate(-.08);rect(c,-14,-9,28,21,3,'#213d4c','#8ca7b2');label(c,'MP',-10,6,13,'#c7d7d2');c.restore();
+  }else{
+    const glove=[[-29,-34],[10,-43],[33,-31],[43,-8],[40,20],[28,38],[-10,44],[-37,28],[-43,3]];
+    plate(c,glove,gradient(c,-37,-39,40,42,['#68828c','#263e4d','#122a3a']),'#96adb4','#071b29',1.8);
+    // Four curled fingers cross the handle; their dark hinges remain visible.
+    for(let i=0;i<4;i++){
+      const y=-29+i*16,w=48-i*1.5;
+      rect(c,-24,y,w,16,6,gradient(c,-23,y,22,y+16,['#9aafb3','#536f7c','#203a4b']),'#142d3d',1.5);
+      rect(c,-19,y+3,17,8,2,steel(c,-19,y+3,17,8,'#bdc9c4','#395563'),'#93a9af',.65);
+      line(c,5,y+3,7,y+11,'#102838',1.5);line(c,12,y+4,15,y+11,'#2d4958',1);
+      line(c,-18,y+13,11,y+13,'#0c2434',1.2);
+    }
+    plate(c,[[-31,-29],[-18,-38],[-3,-35],[11,-17],[13,-3],[3,7],[-8,2],[-16,-12],[-28,-13]],gradient(c,-30,-35,11,7,['#819ba3','#3d5a68','#1a3545']),'#abc0c3','#071c2b',1.6);
+    plate(c,[[-21,-30],[-12,-33],[0,-21],[-2,-12],[-11,-14]],steel(c,-21,-31,22,22,'#acbdc0','#324f60'),'#c4cecb');
+    for(let i=0;i<4;i++)line(c,-36+i*8,25,-34+i*8,32,'#8b9b9d',.8);
+    line(c,28,-19,34,-8,'#99adb5',1);line(c,31,15,28,24,'#0a1e2d',2);
+  }
+  c.restore();
+}
+
+function knifeWeapon(){
+  const[out,c]=canvas(480,480),accent='#b9e5ed';
+  toolHand(c,302,350,-.33,accent);
+  c.save();c.translate(302,350);c.rotate(-.33);
+  // A long cold-steel blade with a tapered point, central fuller and polished edge.
+  const blade=[[-20,-78],[-23,-244],[0,-304.5],[25,-266],[31,-102],[18,-77]];
+  plate(c,blade,gradient(c,-24,-170,31,-162,['#102b3e','#597b8d','#dce7e1','#859da8','#233f53']),'#d9ece7','#092333',1.7);
+  poly(c,[[0,-304.5],[25,-266],[31,-102],[18,-77],[14,-103],[14,-260]],gradient(c,10,-191,31,-182,['#73919e','#f7fff1','#bed4d4']),'#e6f4e9',.7);
+  poly(c,[[-20,-80],[-23,-244],[0,-304.5],[-11,-240],[-9,-95]],gradient(c,-22,-185,-7,-181,['#bdd3d9','#3a5b71','#133447']),'#8eaab7',.8);
+  plate(c,[[-4,-243],[3,-263],[8,-241],[8,-111],[0,-100],[-5,-115]],gradient(c,-5,-173,8,-173,['#0d2b41','#45697e','#7693a2']),'#b3c9ce','#19394d',.7);
+  line(c,14,-246,21,-110,'#ffffffaa',.7);line(c,-19,-235,-16,-161,'#7595a5',.7);
+  for(let i=0;i<5;i++){const y=-125+i*8;poly(c,[[-21,y],[-13,y+3],[-21,y+6]],'#061d2e','#8ea8b5',.6);}
+  for(let i=0;i<13;i++){const y=-231+i*9;line(c,9,y,15+i%3,y-3,'#e5f1e088',.55);}
+  label(c,'MP / K-01',-8,-144,5,'#d3dfd8');
+  // Crossguard, rubber grip and heavy pommel remain visible around the fist.
+  plate(c,[[-44,-79],[-22,-86],[23,-86],[43,-77],[40,-65],[17,-66],[-21,-67],[-43,-67]],steel(c,-43,-85,86,20,'#b3c5ca','#18384b'),'#d2dedb','#081d2b',2);
+  line(c,-35,-76,34,-76,'#dce7de',1.1);bolt(c,-29,-73,1.8);bolt(c,28,-73,1.8);
+  plate(c,[[-16,-65],[17,-65],[21,64],[11,82],[-15,82],[-23,62]],gradient(c,-22,-61,21,72,['#45616d','#152c3b','#294654']),'#8b9fa7','#071c2c',1.8);
+  for(let i=0;i<13;i++){const y=-56+i*9;line(c,-14,y,16,y+5,'#0a2030',5);line(c,-13,y+1,15,y+6,'#567381',1.3);}
+  line(c,-16,-56,-19,63,'#7c96a0',1);line(c,17,-56,19,60,'#0a2030',1.5);
+  plate(c,[[-23,67],[20,65],[27,80],[13,96],[-17,94],[-29,80]],steel(c,-27,67,54,30,'#b4c6ca','#214355'),'#c8d7d4','#09202e',1.8);
+  circle(c,-1,81,6,'#102c3c','#91aeb8',1.3);circle(c,-1,81,2.6,'#071823');
+  scratches(c,blade,67);c.restore();toolHand(c,302,350,-.33,accent,true);return out;
+}
+
+function torchWeapon(){
+  const[out,c]=canvas(480,480),accent='#ffad58';toolHand(c,310,352,-.28,accent);
+  c.save();c.translate(310,352);c.rotate(-.28);
+  // Salvaged timber, cracked grain and a cloth head; flames are animated by Renderer.
+  const shaft=[[-12,-158],[9,-159],[14,-76],[11,44],[18,102],[5,119],[-13,108],[-18,31],[-14,-68]];
+  plate(c,shaft,gradient(c,-17,0,17,0,['#33251f','#816044','#b18a57','#654a32','#211f20']),'#d0a271','#17252d',1.6);
+  for(let i=0;i<9;i++){
+    const x=-12+i*3;curve(c,[x,-144,x+Math.sin(i)*6,-69,x-3,35,x+2,104],i%3?'#3d2c2399':'#d6a86e88',i%3?1:1.2);
+  }
+  c.save();c.translate(-1,-101);c.scale(1,2.5);circle(c,0,0,3.8,null,'#3b2b21',1.3);circle(c,0,0,1.5,'#211d1b');c.restore();
+  for(let i=0;i<6;i++)line(c,-13,-18+i*14,12,-10+i*14,'#1c272f',5);
+  for(let i=0;i<6;i++)line(c,-13,-19+i*14,12,-11+i*14,'#667470',1.4);
+  // Steel binding carries scorched rope loops and prevents the wrap from slipping.
+  plate(c,[[-19,-153],[17,-155],[20,-137],[-19,-135]],steel(c,-20,-155,40,20,'#8d8c79','#333c3b'),'#b3a78a','#1b292e',1.4);
+  line(c,-13,-146,14,-147,'#d59b5c',2);bolt(c,-11,-145,1.6);bolt(c,11,-145,1.6);
+  const head=[[-26,-151],[-34,-183],[-30,-220],[-20,-236],[-4,-242],[16,-234],[28,-220],[34,-181],[23,-150],[0,-142]];
+  plate(c,head,gradient(c,-31,-194,30,-184,['#302a25','#998873','#c1ab82','#625244','#22262a']),'#bca889','#20292d',1.4);
+  c.save();path(c,head);c.clip();
+  for(let i=0;i<13;i++){
+    const y=-234+i*7;
+    poly(c,[[-38,y+3],[33,y-7],[36,y+1],[-34,y+13]],gradient(c,-30,y,30,y+8,['#413a31','#c1ac89','#88745b','#302b26']),'#2d2925',.9);
+    line(c,-29,y+7,27,y-2,'#d0ba9188',.7);
+    for(let j=0;j<12;j++){const x=-30+j*5;line(c,x,y+5-(x+30)*.14,x+2,y+7-(x+30)*.14,'#463c3088',.6);}
+  }
+  for(let i=0;i<11;i++){const x=-24+i*4.5;curve(c,[x,-236,x-6,-211,x+9,-171,x-2,-148],i%2?'#322922aa':'#dfc99a55',.65);}
+  // Charred lip and embers stay below the flame anchor (245,127).
+  poly(c,[[-33,-215],[-26,-235],[-13,-241],[0,-237],[13,-236],[26,-220],[24,-211],[15,-219],[7,-213],[-4,-224],[-18,-214]],'#181e22');
+  for(let i=0;i<16;i++){const x=-23+(i*17%47),y=-234+(i*7%22);line(c,x,y,x+2+i%4,y-2,i%3?'#d86835':'#ffb267',.8+i%2*.5);}
+  c.restore();
+  curve(c,[-29,-208,-40,-192,41,-186,29,-169],'#272d30',3.3);curve(c,[-29,-208,-40,-192,41,-186,29,-169],'#a69472',1.1);
+  curve(c,[-26,-170,-18,-150,22,-165,25,-148],'#3e3228',3);curve(c,[-26,-170,-18,-150,22,-165,25,-148],'#b4a07c',.8);
+  plate(c,[[-18,85],[16,85],[20,102],[5,119],[-13,108]],steel(c,-18,85,38,34,'#7f8e8d','#233d45'),'#b3a484','#16262d',1.3);
+  line(c,-12,94,12,94,'#d7a260',1.5);c.restore();toolHand(c,310,352,-.28,accent,true);return out;
+}
+
+function minigunRotor(){
+  const[out,c]=canvas(128,128);c.translate(64,64);
+  // Transparent cached front face, rotated as a single six-barrel mechanism.
+  circle(c,0,0,50,gradient(c,-43,-44,45,46,['#bdc9c9','#567082','#152e40']),'#d1d8d1',2);
+  circle(c,0,0,44,'#122737','#8ba2b0',1.5);circle(c,0,0,38,'#304957','#071e2e',2);
+  for(let i=0;i<12;i++){
+    const a=i*TAU/12;c.save();c.rotate(a);rect(c,40,-3,6,6,1,i%2?'#071b29':'#172e3b','#718b99',.7);c.restore();
+  }
+  for(let i=0;i<6;i++){
+    const a=i*TAU/6,x=Math.cos(a)*25.5,y=Math.sin(a)*25.5;
+    circle(c,x,y,12,steel(c,x-11,y-11,23,23,'#d4d9d3','#234154'),'#081a28',1.2);
+    circle(c,x,y,8.5,'#010a12','#9cafb6',1.5);circle(c,x,y,5.3,'#07131d','#253d4d',1);
+    c.save();c.strokeStyle='#c9d6d1';c.lineWidth=.85;c.beginPath();c.arc(x,y,9.6,Math.PI*1.02,Math.PI*1.48);c.stroke();c.restore();
+  }
+  const hub=Array.from({length:6},(_,i)=>[Math.cos(i*TAU/6)*9,Math.sin(i*TAU/6)*9]);
+  plate(c,hub,steel(c,-9,-9,18,18,'#d7c393','#647079'),'#e5d4aa','#0c2332',1.1);line(c,-4,-1,4,1,'#243744',1.8);line(c,-1,-4,1,4,'#526269',.8);
+  for(let i=0;i<6;i++){const a=i*TAU/6+.52;bolt(c,Math.cos(a)*45,Math.sin(a)*45,1.7);}
+  return out;
+}
+
+function minigunWeapon(rotor){
+  const[out,c]=canvas(480,480),accent='#ffba72';weaponHands(c);
+  // Rear drive housing and a raised carry handle frame the open barrel cluster.
+  plate(c,[[281,269],[277,233],[295,218],[323,225],[360,263],[348,281],[316,248],[298,245],[300,278]],steel(c,277,221,81,65,'#99aeb7','#102a3c'),'#c3d0d1','#091b29',2);
+  for(let i=0;i<4;i++)line(c,287+i*6,232-i*2,300+i*6,246-i*2,'#102736',3);
+  const body=[[248,255],[323,245],[398,294],[426,369],[413,414],[350,454],[277,424],[229,343]];
+  plate(c,body,steel(c,242,250,182,201,'#9babb0','#102c41'),'#bac6c7','#071925',2.5);
+  plate(c,[[326,263],[381,295],[408,353],[383,368],[345,315],[311,296]],gradient(c,323,269,404,361,['#c5ad84','#9a724d','#3a4145']),'#dfc69a','#172c3a',1.6);
+  for(let i=0;i<6;i++){const x=343+i*7,y=296+i*8;line(c,x,y,x+19,y-5,'#172a36',5);line(c,x,y-2,x+18,y-7,'#ccae82',1);}
+  // Six individual longitudinal cylinders converge on the shared rotating face.
+  const angle=-.52,sy=.76,point=(r,a)=>({x:(Math.cos(a)*Math.cos(angle)-Math.sin(a)*sy*Math.sin(angle))*r,y:(Math.cos(a)*Math.sin(angle)+Math.sin(a)*sy*Math.cos(angle))*r});
+  const barrels=Array.from({length:6},(_,i)=>({a:i*TAU/6,p:point(25.5,i*TAU/6),q:point(34,i*TAU/6)})).sort((a,b)=>a.p.y-b.p.y);
+  for(const{p,q}of barrels){
+    const x=172+p.x,y=161+p.y,xx=291+q.x,yy=299+q.y;
+    line(c,x,y,xx,yy,'#071722',20);line(c,x,y,xx,yy,gradient(c,x-7,y,xx+7,yy,['#a4bac4','#506d80','#19364b','#738a99','#183146']),14);
+    line(c,x-2,y-2,xx-2,yy-2,'#c4d2d3',1.8);line(c,x+3,y+1,xx+3,yy+1,'#0c2639',2);
+  }
+  // Two bearing collars are fixed housings; the visible front face rotates inside.
+  for(const[x,y,r]of[[223,220,43],[278,284,50]]){
+    c.save();c.translate(x,y);c.rotate(angle);c.scale(1,sy);circle(c,0,0,r,null,'#091c29',12);circle(c,0,0,r,null,gradient(c,-r,-r,r,r,['#adc0c7','#536c7d','#203b4f']),7);circle(c,0,0,r-4,null,'#b4c5c6',1.2);
+    for(let i=0;i<6;i++){const a=i*TAU/6;bolt(c,Math.cos(a)*r,Math.sin(a)*r,1.5);}c.restore();
+  }
+  c.save();c.translate(172,161);c.rotate(angle);c.scale(1,sy);c.drawImage(rotor,-64,-64);c.restore();
+  // An exposed feed belt enters a side port instead of a rifle-style magazine.
+  plate(c,[[235,324],[261,311],[282,345],[255,367],[230,353]],'#0c2434','#94acb6','#051a28',1.8);
+  curve(c,[244,348,157,353,184,413,116,458],'#071824',28);curve(c,[244,348,157,353,184,413,116,458],'#617076',21);
+  const feed=[[230,354,-.18],[210,361,-.10],[192,374,.13],[181,393,.35],[167,412,.52],[151,430,.65],[132,447,.72]];
+  for(const[x,y,a]of feed){
+    c.save();c.translate(x,y);c.rotate(a);plate(c,[[-8,-17],[7,-17],[10,-9],[10,14],[6,22],[-7,22],[-11,14],[-11,-10]],gradient(c,-10,0,10,0,['#d5a867','#f0d7a0','#9e713b','#493b2c']),'#efd5a1','#242b2c',1);
+    rect(c,-11,-16,22,6,1,'#303a3e','#a6a99a',.6);line(c,-10,10,9,10,'#343c3d',5);line(c,-9,9,9,9,'#929c96',1);line(c,-4,-7,-4,5,'#f8e1ae',.8);c.restore();
+  }
+  plate(c,[[259,348],[292,329],[321,352],[315,396],[281,421],[257,385]],gradient(c,257,334,315,419,['#778f9a','#244257','#102b3e']),'#9eb6c1');
+  line(c,267,356,290,343,accent,3);line(c,269,362,292,349,'#193648',3);
+  weaponDisplay(c,accent);
+  // Heat radiator and drive cabling are readable below the ammunition display.
+  for(let i=0;i<5;i++){const x=366+i*7;line(c,x,362+i*5,x,390+i*4,'#102534',5);line(c,x-1,364+i*5,x-1,388+i*4,'#b27450',2);}
+  curve(c,[396,308,444,312,439,396,395,422],'#071a28',10);curve(c,[396,308,444,312,439,396,395,422],'#8b684b',3.5);
+  c.save();c.translate(304,419);c.rotate(-.53);label(c,'VULCAN / 06',-29,0,8,'#d2dbcf');label(c,'ROTARY DRIVE',-28,10,5,'#8ca5b0');c.restore();
+  for(const[x,y]of[[248,265],[326,258],[392,302],[414,399],[353,444],[277,409]])bolt(c,x,y,3.1);
+  scratches(c,body,74);return out;
+}
+
+function rpgWeapon(loaded=true){
+  const[out,c]=canvas(480,480),accent='#b6e297';weaponHands(c);
+  // Shoulder tube extends past the hand into an armoured rear exhaust bell.
+  const tube=[[152,178],[206,135],[411,359],[439,412],[399,450],[349,422]];
+  plate(c,tube,gradient(c,188,144,377,430,['#79988e','#405e59','#24413e','#8b9c84','#294346','#142c39']),'#b7c8b3','#071c29',2.4);
+  poly(c,[[160,181],[176,166],[386,402],[375,423]],gradient(c,163,175,383,424,['#a5baa2','#718872','#314e4a']),'#89a592',1.1);
+  poly(c,[[194,151],[205,145],[423,390],[412,408]],'#19363a','#749081',1.1);
+  // Cylinder seams and raised cooling ribs carry the volume through perspective.
+  for(let i=0;i<7;i++){
+    const x=214+i*22,y=203+i*25;
+    plate(c,[[x-24,y+17],[x+21,y-20],[x+29,y-11],[x-17,y+27]],steel(c,x-22,y-20,50,48,'#98a79b','#243e43'),'#b0c1ac','#122b34',1.1);
+  }
+  plate(c,[[352,404],[416,365],[454,398],[468,432],[414,470],[378,453]],steel(c,360,374,102,94,'#9caaa0','#203947'),'#bcc6b6','#081d2c',2.2);
+  poly(c,[[405,414],[450,405],[459,427],[418,457],[390,446]],'#122b38','#78928d',1.5);
+  for(let i=0;i<5;i++)line(c,407+i*8,422-i*2,417+i*7,448-i*5,'#061b2b',4);
+  line(c,390,449,414,462,'#c8d5be',1.4);
+  // Launch collar: its centre (182,156) is the muzzle/rocket launch anchor.
+  c.save();c.translate(182,156);c.rotate(-.58);c.scale(1,.74);
+  circle(c,0,0,43,steel(c,-42,-42,84,84,'#bdc9b9','#274148'),'#d1d7c2',2);circle(c,0,0,34,'#0b202b','#729185',2);circle(c,0,0,27,'#06131e','#1e3843',1.5);
+  for(let i=0;i<8;i++){const a=i*TAU/8;bolt(c,Math.cos(a)*38,Math.sin(a)*38,2);}
+  c.restore();
+  if(loaded){
+    // A visible rocket nose and bulbous olive casing protrude beyond the tube.
+    const rocket=[[110,57],[134,69],[169,100],[187,132],[188,159],[173,172],[151,159],[127,132],[113,94]];
+    plate(c,rocket,gradient(c,114,77,184,155,['#c6c5a1','#8c9a6d','#4b654d','#1b3d3b']),'#c4d0aa','#102a32',1.8);
+    poly(c,[[110,57],[134,69],[167,100],[156,113],[131,94]],gradient(c,114,62,165,110,['#aab8a4','#647d69','#314f43']),'#b8c5a3',.9);
+    poly(c,[[116,86],[127,107],[151,143],[172,163],[160,166],[135,143],[120,118]],'#97ab7e','#c3cba4',.7);
+    plate(c,[[146,145],[176,124],[187,138],[159,158]],gradient(c,149,139,184,148,['#c6b486','#aa8a52','#6c623b']),'#d6c499','#293d36',.9);
+    line(c,153,149,179,131,'#263f35',3);line(c,156,154,183,135,'#202f2b',1);
+    for(let i=0;i<4;i++){const x=138+i*6,y=116+i*7;line(c,x,y,x+15,y-11,'#405f47',1.2);}
+    label(c,'MP',151,121,6,'#d1d2aa');scratches(c,rocket,81);
+  }
+  // Separate trigger grip, forward stabiliser, and glass optic break the tube shape.
+  plate(c,[[244,284],[272,266],[294,289],[285,314],[274,331],[251,308]],'#17343f','#91aaa4','#071c2a',1.8);
+  poly(c,[[251,287],[265,280],[278,295],[271,309]],'#071d2b','#65897e',1.1);
+  plate(c,[[271,321],[298,305],[316,327],[298,369],[278,359]],steel(c,272,310,45,56,'#9eafa2','#203d47'),'#b2c1ae','#0a2030',1.5);
+  for(let i=0;i<4;i++)line(c,280+i*4,329+i*5,296+i*3,320+i*6,'#102c39',3);
+  plate(c,[[232,253],[251,239],[262,257],[242,273]],'#1b3946','#b0c2b8');
+  plate(c,[[214,204],[233,192],[273,242],[255,259],[234,238]],steel(c,215,193,58,66,'#b2c1bc','#173642'),'#c3d0c1','#071b29',1.8);
+  c.save();c.translate(222,207);c.rotate(-.57);c.scale(1,.79);circle(c,0,0,15,steel(c,-15,-15,30,30),'#b7c5c0',1.4);circle(c,0,0,10,'#061c28','#93bfb5',1.3);circle(c,-2,-2,6,gradient(c,-7,-7,7,7,['#d5f9d1','#4f9b93','#0a2e3b']));circle(c,-4,-4,1.9,'#f1ffee');c.restore();
+  rect(c,245,219,13,14,3,'#243f49','#a5b8b0',1.1);line(c,248,223,256,223,'#0c2532',2);
+  weaponDisplay(c,accent);
+  c.save();c.translate(285,406);c.rotate(-.55);label(c,'ATLAS / R-1',-27,0,8,'#d8dfc7');label(c,'MAKAR PRO',-26,10,5,'#8eaa9b');c.restore();
+  hazard(c,289,391,21,5);line(c,339,421,366,405,accent,2.4);
+  for(const[x,y]of[[205,182],[266,253],[305,297],[352,347],[384,435]])bolt(c,x,y,2.7);
+  scratches(c,tube,83);return out;
+}
+
 function createCombatArt(){
   const sprites={},hitSprites={};
   for(const type of Object.keys(ROBOTS)){sprites[type]=robot(type);hitSprites[type]=hitVariant(sprites[type]);}
-  const weapons={pulse:pulseWeapon(),scatter:scatterWeapon(),rail:railWeapon()};
-  const weaponMeta={};
-  for(const[id,accent]of[['pulse','#84eff5'],['scatter','#ffbc78'],['rail','#c3a9ff']])weaponMeta[id]={accent,muzzle:{x:181,y:106},display:{x:325,y:357}};
-  return{sprites,hitSprites,pickupSprites:{health:pickup('health'),ammo:pickup('ammo')},orb:orb(),spark:spark(),weapon:weapons.pulse,weapons,weaponMeta};
+  const rotor=minigunRotor();
+  const weapons={knife:knifeWeapon(),torch:torchWeapon(),minigun:minigunWeapon(rotor),rpg:rpgWeapon(),pulse:pulseWeapon(),scatter:scatterWeapon(),rail:railWeapon()};
+  const weaponMeta={
+    knife:{accent:'#b9e5ed',muzzle:{x:203,y:62},display:null,kind:'melee'},
+    torch:{accent:'#ffad58',muzzle:{x:245,y:127},display:null,kind:'melee',flame:{x:245,y:127}},
+    minigun:{accent:'#ffba72',muzzle:{x:172,y:161},display:{x:325,y:357},kind:'ballistic',barrel:{x:172,y:161,radius:50,rotation:-.52,scaleY:.76}},
+    rpg:{accent:'#b6e297',muzzle:{x:182,y:156},display:{x:325,y:357},kind:'projectile'},
+  };
+  for(const[id,accent]of[['pulse','#84eff5'],['scatter','#ffbc78'],['rail','#c3a9ff']])weaponMeta[id]={accent,muzzle:{x:181,y:106},display:{x:325,y:357},kind:'ballistic'};
+  return{sprites,hitSprites,pickupSprites:{health:pickup('health'),ammo:pickup('ammo')},orb:orb(),spark:spark(),weapon:weapons.pulse,weapons,weaponMeta,weaponParts:{minigunRotor:rotor,rpgEmpty:rpgWeapon(false)}};
 }
 
 return createCombatArt;
@@ -1275,6 +1492,8 @@ const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 const angleDelta = a => Math.atan2(Math.sin(a), Math.cos(a));
 const distance = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
 const MAX_ENEMIES = 14, MAX_PROJECTILES = 120, MAX_EFFECTS = 90;
+const BURN = { duration: 2.6, tick: .5, damage: 6, blastDamage: 104, radius: 2.35 };
+const MINIGUN = { spinUp: .4, spinDown: .18, heatPerShot: .019, cooling: .24, unlock: .28 };
 
 const GAME_CONFIG = {
   difficulties: [
@@ -1284,14 +1503,18 @@ const GAME_CONFIG = {
     { id: 'nightmare', name: 'Кошмар', description: 'Урон +70%, здоровье +43%, короткие предупреждения и два дополнительных противника.' },
   ],
   classes: [
-    { id: 'assault', name: 'Штурмовик', description: '125 здоровья. Броня для наступления и импульсная винтовка в руках.', abilityName: 'Форсаж', abilityDescription: '5 секунд: темп огня ×1,65, получаемый урон −35%. Перезарядка навыка 16 секунд.', accent: '#ffb15e' },
-    { id: 'engineer', name: 'Инженер', description: '110 здоровья. Контроль группы, ремонт и дробовик в руках.', abilityName: 'ЭМИ-разряд', abilityDescription: 'В радиусе 6 м, в прямой видимости: 24 урона и оглушение на 2,4 с. Ремонт 20 здоровья. Перезарядка 18 с.', accent: '#63e3e3' },
-    { id: 'recon', name: 'Разведчик', description: '90 здоровья. Высокая скорость и рельсотрон в руках.', abilityName: 'Стазис', abilityDescription: 'На 5 секунд замедляет врагов и их снаряды, ускоряет движение на 15%. Перезарядка 17 секунд.', accent: '#bf9cff' },
+    { id: 'assault', name: 'Штурмовик', description: '125 здоровья. Броня для наступления и миниган в руках. Все семь орудий доступны.', abilityName: 'Форсаж', abilityDescription: '5 секунд: темп атак ×1,65, получаемый урон −35%. Миниган нагревается быстрее. Перезарядка навыка 16 секунд.', accent: '#ffb15e' },
+    { id: 'engineer', name: 'Инженер', description: '110 здоровья. Контроль группы, ремонт и РПГ в руках. Все семь орудий доступны.', abilityName: 'ЭМИ-разряд', abilityDescription: 'В радиусе 6 м, в прямой видимости: 24 урона и оглушение на 2,4 с. Ремонт 20 здоровья. Перезарядка 18 с.', accent: '#63e3e3' },
+    { id: 'recon', name: 'Разведчик', description: '90 здоровья. Высокая скорость и боевой нож в руках. Все семь орудий доступны.', abilityName: 'Стазис', abilityDescription: 'На 5 секунд замедляет врагов и их снаряды, ускоряет движение на 15%. Перезарядка 17 секунд.', accent: '#bf9cff' },
   ],
   weapons: [
-    { id: 'pulse', name: 'Импульсная винтовка', shortName: 'ИМПУЛЬС', description: 'Автоматический огонь, 24 заряда, 18 урона. Надёжная средняя дистанция.' },
-    { id: 'scatter', name: 'Плазменный дробовик', shortName: 'ДРОБОВИК', description: 'Семь осколков за выстрел, 8 зарядов. Сильнее вблизи, дальность 7 м.' },
-    { id: 'rail', name: 'Рельсотрон', shortName: 'РЕЛЬСОТРОН', description: '105 урона, 4 заряда. Пробивает до трёх целей и лобовую броню тяжёлого робота.' },
+    { id: 'knife', name: 'Боевой нож', shortName: 'НОЖ', kind: 'melee', range: 1.55, description: '52 урона, дистанция 1,55 м. Быстрый удар без патронов; попадание со спины усиливается в 1,5 раза.' },
+    { id: 'torch', name: 'Огненный факел', shortName: 'ФАКЕЛ', kind: 'melee', range: 1.5, description: '18 урона вблизи. Поджигает на 2,6 с: 6 урона каждые 0,5 с, затем взрыв до 104 урона в радиусе 2,35 м. Один взрыв на противника; при ранней гибели — сразу. Без патронов.' },
+    { id: 'minigun', name: 'Роторный миниган', shortName: 'МИНИГАН', kind: 'ballistic', description: '84 патрона, 10 урона, 14 выстрелов/с после раскрутки 0,4 с. Перегрев примерно за 4 секунды огня; отпусти спуск для охлаждения.' },
+    { id: 'rpg', name: 'Реактивный гранатомёт', shortName: 'РПГ', kind: 'projectile', description: 'Одна ракета, перезарядка 2,2 с. Взрыв до 210 урона, радиус 2,7 м; укрытия защищают от взрыва. Собственные ракеты не повреждают героя.' },
+    { id: 'pulse', name: 'Импульсная винтовка', shortName: 'ИМПУЛЬС', kind: 'ballistic', description: 'Автоматический огонь, 24 заряда, 18 урона. Надёжная средняя дистанция.' },
+    { id: 'scatter', name: 'Плазменный дробовик', shortName: 'ДРОБОВИК', kind: 'ballistic', description: 'Семь осколков за выстрел, 8 зарядов. Сильнее вблизи, дальность 7 м.' },
+    { id: 'rail', name: 'Рельсотрон', shortName: 'РЕЛЬСОТРОН', kind: 'ballistic', description: '105 урона, 4 заряда. Пробивает до трёх целей и лобовую броню тяжёлого робота.' },
   ],
   sectors: [
     { id: 'hangar', name: '01 / Грузовой ангар', theme: 'hangar', description: 'Грузовые контейнеры, открытые линии огня и обходные проходы.' },
@@ -1308,14 +1531,18 @@ const DIFFICULTY = {
   nightmare: { hp: 1.43, damage: 1.7, speed: 1.16, cooldown: .75, telegraph: .88, projectile: 1.16, assist: .012, score: 1.7, extra: 2 },
 };
 const CLASSES = {
-  assault: { hp: 125, speed: 2.8, cooldown: 16, duration: 5, weapon: 'pulse' },
-  engineer: { hp: 110, speed: 2.65, cooldown: 18, duration: .7, weapon: 'scatter' },
-  recon: { hp: 90, speed: 3.25, cooldown: 17, duration: 5, weapon: 'rail' },
+  assault: { hp: 125, speed: 2.8, cooldown: 16, duration: 5, weapon: 'minigun' },
+  engineer: { hp: 110, speed: 2.65, cooldown: 18, duration: .7, weapon: 'rpg' },
+  recon: { hp: 90, speed: 3.25, cooldown: 17, duration: 5, weapon: 'knife' },
 };
 const WEAPONS = {
-  pulse: { damage: 18, magazine: 24, reload: 1.35, interval: .16, range: 18, spread: [0], assist: 1 },
-  scatter: { damage: 14, magazine: 8, reload: 1.75, interval: .62, range: 7, spread: [-.18, -.12, -.06, 0, .06, .12, .18], assist: .15 },
-  rail: { damage: 105, magazine: 4, reload: 1.8, interval: .95, range: 22, spread: [0], assist: .28 },
+  knife: { kind: 'melee', damage: 52, magazine: 1, reload: 1, interval: .38, range: 1.55, attack: .25, arc: .36 },
+  torch: { kind: 'melee', damage: 18, magazine: 1, reload: 1, interval: .78, range: 1.5, attack: .46, arc: .4 },
+  minigun: { kind: 'ballistic', damage: 10, magazine: 84, reload: 2.8, interval: 1 / 14, range: 17, attack: .08, spread: [0], assist: .8 },
+  rpg: { kind: 'projectile', damage: 210, magazine: 1, reload: 2.2, interval: .6, range: 28, attack: .32, speed: 9, blastRadius: 2.7 },
+  pulse: { kind: 'ballistic', damage: 18, magazine: 24, reload: 1.35, interval: .16, range: 18, attack: .09, spread: [0], assist: 1 },
+  scatter: { kind: 'ballistic', damage: 14, magazine: 8, reload: 1.75, interval: .62, range: 7, attack: .14, spread: [-.18, -.12, -.06, 0, .06, .12, .18], assist: .15 },
+  rail: { kind: 'ballistic', damage: 105, magazine: 4, reload: 1.8, interval: .95, range: 22, attack: .16, spread: [0], assist: .28 },
 };
 const ENEMIES = {
   drone: { hp: 44, speed: .86, radius: .26, damage: 9, points: 100, range: 6.4, cooldown: 2.6 },
@@ -1341,8 +1568,8 @@ const UPGRADES = [
   { key: 'precision', name: 'Боевой анализатор', description: '+12% шанса критического попадания. Критический урон ×1,7.', icon: 'target', max: 3 },
   { key: 'health', name: 'Резерв бронекостюма', description: '+25 к максимуму здоровья и ремонт 45 здоровья.', icon: 'health', max: 3 },
   { key: 'speed', name: 'Сервоприводы', description: '+12% скорости, восстановление рывка на 15% быстрее.', icon: 'speed', max: 3 },
-  { key: 'reload', name: 'Быстрый затвор', description: 'Перезарядка всех трёх орудий на 20% быстрее.', icon: 'reload', max: 3 },
-  { key: 'magazine', name: 'Расширенные ячейки', description: '+30% ёмкости каждого магазина от базового размера.', icon: 'ammo', max: 2 },
+  { key: 'reload', name: 'Быстрый затвор', description: 'Перезарядка огнестрельного оружия и РПГ на 20% быстрее.', icon: 'reload', max: 3 },
+  { key: 'magazine', name: 'Расширенные ячейки', description: '+30% ёмкости магазинов стрелкового оружия от базового размера. Для однозарядного РПГ: зарядка на 10% быстрее.', icon: 'ammo', max: 2 },
   { key: 'capacitor', name: 'Сверхпроводник', description: 'Восстановление активного навыка на 18% быстрее.', icon: 'ability', max: 3 },
   { key: 'siphon', name: 'Ремонтные наниты', description: 'Уничтожение противника оружием или навыком восстанавливает 3 здоровья.', icon: 'health', max: 2 },
   { key: 'armor', name: 'Реактивная броня', description: 'Получаемый урон уменьшается на 12%.', icon: 'shield', max: 3 },
@@ -1414,7 +1641,7 @@ class Game {
   makeState(seed, options = {}) {
     const classId = CLASSES[options.classId] ? options.classId : 'assault';
     const role = CLASSES[classId], meta = GAME_CONFIG.classes.find(c => c.id === classId);
-    const inventory = Object.fromEntries(Object.entries(WEAPONS).map(([id, w]) => [id, { ammo: w.magazine, magSize: w.magazine, reloadT: 0, reloadDuration: w.reload }]));
+    const inventory = Object.fromEntries(Object.entries(WEAPONS).map(([id, w]) => [id, { ammo: w.magazine, magSize: w.magazine, reloadT: 0, reloadDuration: w.reload, heat: 0, spin: 0, overheated: false }]));
     const active = inventory[role.weapon];
     return {
       status: 'menu', map: makeMap(0),
@@ -1423,6 +1650,7 @@ class Game {
         x: 10.5, y: 17.5, angle: -Math.PI / 2, hp: role.hp, maxHp: role.hp,
         ammo: active.ammo, magSize: active.magSize, reloadT: 0, reloadDuration: active.reloadDuration,
         dashCooldown: 0, muzzleT: 0, hurtT: 0, moving: 0,
+        attackT: 0, attackDuration: WEAPONS[role.weapon].attack, weaponHeat: 0, weaponSpin: 0, weaponOverheated: false,
         abilityName: meta.abilityName, abilityCooldown: 0, abilityCooldownMax: role.cooldown, abilityActiveT: 0,
       },
       enemies: [], pickups: [], projectiles: [], effects: [],
@@ -1441,6 +1669,7 @@ class Game {
     this.damage = 18; this.moveSpeed = 2.8; this.dashDelay = 3.8;
     this.shotCooldown = 0; this.invulnerable = 0; this.dashT = 0;
     this.lastDash = false; this.lastAbility = false; this.lastInteract = false;
+    this.combatDepth = 0; this.blastQueue = []; this.processingBlasts = false;
     this.flow = null; this.flowKey = ''; this.flowTimer = 0; this.sectorTime = 0;
     this.state = this.makeState(1234);
     this.state.enemies = [this.createEnemy('drone', 10.5, 11.5), this.createEnemy('brute', 14.5, 10.5), this.createEnemy('sniper', 6.5, 10.5)];
@@ -1492,6 +1721,7 @@ class Game {
       seed: this.random() * TAU, angle: Math.PI / 2, stunT: 0,
       windupT: 0, windupMax: 0, attackAngle: Math.PI / 2, attackKind: '', attackRadius: 0,
       phase: 1, lungeT: 0, lungeHit: false, attacks: 0, reinforced: false,
+      burnT: 0, burnDuration: 0, burnTickT: 0, ignited: false, detonated: false, dead: false,
     };
   }
 
@@ -1534,7 +1764,8 @@ class Game {
     if (s.wave === 0 || sector !== s.sectorIndex) this.enterSector(sector);
     s.wave = wave; s.localWave = (wave - 1) % 2 + 1; s.status = 'playing';
     s.enemies = []; s.projectiles = []; s.upgradeOptions = []; s.effects = [];
-    for (const slot of Object.values(p.inventory)) { slot.ammo = slot.magSize; slot.reloadT = 0; }
+    for (const slot of Object.values(p.inventory)) { slot.ammo = slot.magSize; slot.reloadT = 0; slot.spin = 0; }
+    p.attackT = 0;
     this.readWeapon(); p.dashCooldown = 0; p.abilityCooldown = Math.max(0, p.abilityCooldown - 4); p.abilityActiveT = 0;
     this.shotCooldown = .25; this.invulnerable = 1.25; this.dashT = 0;
     this.lastDash = false; this.lastAbility = false; this.lastInteract = false; this.flowKey = '';
@@ -1563,6 +1794,7 @@ class Game {
       if (e.windupT > 0) { e.windupT *= after.telegraph / before.telegraph; e.windupMax *= after.telegraph / before.telegraph; }
     }
     for (const b of s.projectiles) {
+      if (b.owner === 'player') continue;
       const speed = after.projectile / before.projectile;
       b.vx *= speed; b.vy *= speed; b.damage = b.baseDamage * after.damage;
     }
@@ -1578,11 +1810,14 @@ class Game {
   readWeapon() {
     const p = this.state.player, slot = p.inventory[p.weaponId];
     p.ammo = slot.ammo; p.magSize = slot.magSize; p.reloadT = slot.reloadT; p.reloadDuration = slot.reloadDuration;
+    p.weaponHeat = slot.heat; p.weaponSpin = slot.spin; p.weaponOverheated = slot.overheated;
+    p.attackDuration = WEAPONS[p.weaponId].attack;
   }
   selectWeapon(id) {
     const s = this.state, p = s.player;
     if (!WEAPONS[id] || id === p.weaponId || !['menu', 'playing', 'paused'].includes(s.status)) return false;
-    this.writeWeapon(); p.weaponId = id; this.readWeapon(); p.muzzleT = 0;
+    this.writeWeapon(); p.inventory[p.weaponId].spin = 0; p.inventory[id].spin = 0;
+    p.weaponId = id; this.readWeapon(); p.muzzleT = 0; p.attackT = 0;
     this.shotCooldown = Math.max(this.shotCooldown, .2);
     this.emit('weapon', { weaponId: id });
     return true;
@@ -1607,8 +1842,9 @@ class Game {
     this.damage = 18 * this.mods.damage;
     this.moveSpeed = CLASSES[p.classId].speed * this.mods.speed;
     for (const [id, slot] of Object.entries(p.inventory)) {
-      slot.magSize = Math.ceil(WEAPONS[id].magazine * (1 + this.mods.magazine));
-      slot.reloadDuration = WEAPONS[id].reload * this.mods.reload;
+      const weapon = WEAPONS[id];
+      slot.magSize = weapon.kind === 'ballistic' ? Math.ceil(weapon.magazine * (1 + this.mods.magazine)) : 1;
+      slot.reloadDuration = weapon.kind === 'melee' ? 1 : weapon.reload * this.mods.reload * (id === 'rpg' ? Math.pow(.9, Math.round(this.mods.magazine / .3)) : 1);
     }
     p.abilityCooldownMax = CLASSES[p.classId].cooldown * this.mods.ability;
     p.abilityCooldown = Math.min(p.abilityCooldown, p.abilityCooldownMax);
@@ -1620,7 +1856,7 @@ class Game {
 
   reload() {
     const s = this.state, p = s.player;
-    if (s.status !== 'playing' || p.reloadT > 0 || p.ammo >= p.magSize) return false;
+    if (s.status !== 'playing' || WEAPONS[p.weaponId].kind === 'melee' || p.reloadT > 0 || p.ammo >= p.magSize) return false;
     p.reloadT = p.reloadDuration; this.writeWeapon();
     this.emit('reload', { duration: p.reloadDuration, weaponId: p.weaponId });
     return true;
@@ -1650,14 +1886,37 @@ class Game {
   shoot() {
     const s = this.state, p = s.player;
     if (s.status !== 'playing' || this.shotCooldown > 0 || p.reloadT > 0) return false;
-    if (p.ammo <= 0) { this.reload(); return false; }
     const weapon = WEAPONS[p.weaponId], overdrive = p.classId === 'assault' && p.abilityActiveT > 0;
-    p.ammo--; p.muzzleT = p.weaponId === 'rail' ? .13 : .09;
-    this.writeWeapon(); this.shotCooldown = weapon.interval / (overdrive ? 1.65 : 1);
+    const melee = weapon.kind === 'melee', mini = p.inventory.minigun;
+    if (p.weaponId === 'minigun' && (mini.spin < 1 || mini.overheated)) return false;
+    if (!melee && p.ammo <= 0) { this.reload(); return false; }
+    if (p.weaponId === 'rpg' && s.projectiles.length >= MAX_PROJECTILES) {
+      const disposable = s.projectiles.findIndex(b => b.owner !== 'player');
+      if (disposable < 0) return false;
+      s.projectiles.splice(disposable, 1);
+    }
+    if (!melee) p.ammo--;
+    p.attackDuration = weapon.attack; p.attackT = weapon.attack;
+    p.muzzleT = melee ? 0 : p.weaponId === 'rail' ? .13 : .09;
+    this.writeWeapon();
+    const interval = weapon.interval / (overdrive ? 1.65 : 1);
+    this.shotCooldown = p.weaponId === 'minigun' ? this.shotCooldown + interval : interval;
     this.emit('shot', { ammo: p.ammo, weaponId: p.weaponId });
+    if (melee) { this.meleeAttack(p.weaponId); return true; }
+    if (p.weaponId === 'rpg') {
+      this.launchRocket();
+      if (s.status === 'playing') this.reload();
+      return true;
+    }
+    if (p.weaponId === 'minigun') {
+      mini.heat = Math.min(1, mini.heat + MINIGUN.heatPerShot);
+      if (mini.heat >= 1 && !mini.overheated) { mini.overheated = true; this.emit('overheat', { weaponId: 'minigun' }); }
+      p.weaponHeat = mini.heat; p.weaponSpin = mini.spin; p.weaponOverheated = mini.overheated;
+    }
     const hits = new Map();
     for (const offset of weapon.spread) {
-      const targets = this.rayTargets(p.angle + offset, weapon.range, this.difficulty.assist * weapon.assist);
+      const scatter = p.weaponId === 'minigun' ? (this.random() - .5) * (.02 + mini.heat * .06) : 0;
+      const targets = this.rayTargets(p.angle + offset + scatter, weapon.range, this.difficulty.assist * weapon.assist);
       const maxTargets = p.weaponId === 'rail' ? 3 : 1;
       for (let i = 0; i < Math.min(maxTargets, targets.length); i++) {
         const { e, d } = targets[i];
@@ -1684,10 +1943,109 @@ class Game {
     return true;
   }
 
-  damageEnemy(e, amount, { weaponId = 'ability', critical = false } = {}) {
-    if (e.hp <= 0 || !this.state.enemies.includes(e)) return;
+  meleeAttack(id) {
+    const s = this.state, p = s.player, weapon = WEAPONS[id];
+    const target = s.enemies.filter(e => e.hp > 0 && distance(p, e) <= weapon.range
+      && Math.abs(angleDelta(Math.atan2(e.y - p.y, e.x - p.x) - p.angle)) <= weapon.arc
+      && this.lineOfSight(p.x, p.y, e.x, e.y)).sort((a, b) => distance(p, a) - distance(p, b))[0];
+    const fx = target?.x ?? p.x + Math.cos(p.angle) * .75, fy = target?.y ?? p.y + Math.sin(p.angle) * .75;
+    this.effect(id === 'knife' ? 'slash' : 'flame', fx, fy, weapon.attack, { radius: .4, angle: p.angle });
+    if (!target) return;
+    if (id === 'torch') this.igniteEnemy(target);
+    const rear = id === 'knife' && Math.abs(angleDelta(Math.atan2(p.y - target.y, p.x - target.x) - target.angle)) > 2.2;
+    const critical = this.random() < this.mods.crit;
+    this.damageEnemy(target, weapon.damage * this.mods.damage * (rear ? 1.5 : 1) * (critical ? 1.7 : 1), { weaponId: id, critical });
+  }
+
+  updateMinigun(dt, firing) {
+    const p = this.state.player, slot = p.inventory.minigun;
+    const held = p.weaponId === 'minigun' && firing && p.ammo > 0 && p.reloadT <= 0 && !slot.overheated;
+    const previousSpin = slot.spin;
+    slot.spin = clamp(slot.spin + (held ? dt / MINIGUN.spinUp : -dt / MINIGUN.spinDown), 0, 1);
+    if (!held) slot.heat = Math.max(0, slot.heat - MINIGUN.cooling * dt);
+    if (slot.overheated && slot.heat <= MINIGUN.unlock) slot.overheated = false;
+    if (held && previousSpin < 1 && slot.spin === 1) this.shotCooldown = Math.max(0, this.shotCooldown);
+    p.weaponHeat = p.weaponId === 'minigun' ? slot.heat : 0;
+    p.weaponSpin = p.weaponId === 'minigun' ? slot.spin : 0;
+    p.weaponOverheated = p.weaponId === 'minigun' && slot.overheated;
+  }
+
+  igniteEnemy(e) {
+    if (e.ignited || e.dead || e.hp <= 0 || !this.state.enemies.includes(e)) return false;
+    e.ignited = true; e.burnT = BURN.duration; e.burnDuration = BURN.duration; e.burnTickT = BURN.tick;
+    e.burnDamage = BURN.damage * this.mods.damage; e.burnBlastDamage = BURN.blastDamage * this.mods.damage;
+    this.emit('ignite', { x: e.x, y: e.y, enemyId: e.id, duration: BURN.duration });
+    return true;
+  }
+
+  updateBurn(e, dt) {
+    if (!(e.burnT > 0) || e.detonated || e.dead) return;
+    const step = Math.min(dt, e.burnT);
+    e.burnT = Math.max(0, e.burnT - step); e.burnTickT -= step;
+    while (e.burnTickT <= 0 && !e.dead) {
+      e.burnTickT += BURN.tick;
+      this.damageEnemy(e, e.burnDamage, { weaponId: 'torch', bypassArmor: true });
+    }
+    if (!e.dead && e.burnT === 0) this.queueTorchBlast(e);
+  }
+
+  queueTorchBlast(e) {
+    if (!e.ignited || e.detonated) return false;
+    // The marker is set before any splash damage: each enemy contributes at most one blast.
+    e.detonated = true; e.burnT = 0; e.burnTickT = 0;
+    this.blastQueue.push({ source: 'torch', x: e.x, y: e.y, radius: BURN.radius, damage: e.burnBlastDamage, enemyId: e.id });
+    this.flushBlasts();
+    return true;
+  }
+
+  flushBlasts() {
+    if (this.processingBlasts || this.blastQueue.length === 0) return;
+    this.processingBlasts = true; this.combatDepth++;
+    // The queue is bounded by the 14 living enemies plus the initiating rocket.
+    // Secondary deaths append work instead of recursively executing explosions.
+    while (this.blastQueue.length) {
+      const blast = this.blastQueue.shift();
+      this.effect(blast.source === 'torch' ? 'fireburst' : 'rocketExplosion', blast.x, blast.y, .95, { radius: blast.radius });
+      this.emit('detonate', { x: blast.x, y: blast.y, radius: blast.radius, source: blast.source, enemyId: blast.enemyId });
+      for (const e of [...this.state.enemies]) {
+        const d = Math.hypot(e.x - blast.x, e.y - blast.y);
+        if (d > blast.radius || !this.lineOfSight(blast.x, blast.y, e.x, e.y)) continue;
+        const minimum = blast.source === 'torch' ? .3 : .25;
+        const falloff = 1 - (1 - minimum) * d / blast.radius;
+        this.damageEnemy(e, blast.damage * falloff, { weaponId: blast.source, bypassArmor: true });
+      }
+    }
+    this.combatDepth--; this.processingBlasts = false;
+    this.refreshObjective(); this.tryCompleteEncounter();
+  }
+
+  launchRocket() {
+    const p = this.state.player, weapon = WEAPONS.rpg, ux = Math.cos(p.angle), uy = Math.sin(p.angle);
+    const critical = this.random() < this.mods.crit;
+    const rocket = { id: this.nextId++, owner: 'player', type: 'rocket', weaponId: 'rpg', x: p.x, y: p.y,
+      vx: ux * weapon.speed, vy: uy * weapon.speed, damage: weapon.damage * this.mods.damage * (critical ? 1.7 : 1),
+      blastRadius: weapon.blastRadius, radius: .11, life: weapon.range / weapon.speed, exploded: false, critical };
+    // Check the muzzle segment too, so pressing against a wall cannot launch through it.
+    for (let d = .08; d <= .32 + 1e-8; d += .08) {
+      const x = p.x + ux * d, y = p.y + uy * d;
+      if (this.isWall(x, y)) { this.detonateRocket(rocket); return; }
+      rocket.x = x; rocket.y = y;
+    }
+    this.state.projectiles.push(rocket);
+  }
+
+  detonateRocket(rocket, x = rocket.x, y = rocket.y) {
+    if (rocket.exploded) return false;
+    rocket.exploded = true; rocket.life = 0;
+    this.blastQueue.push({ source: 'rpg', x, y, radius: rocket.blastRadius, damage: rocket.damage });
+    this.flushBlasts();
+    return true;
+  }
+
+  damageEnemy(e, amount, { weaponId = 'ability', critical = false, bypassArmor = false } = {}) {
+    if (e.dead || e.hp <= 0 || !this.state.enemies.includes(e) || !Number.isFinite(amount) || amount <= 0) return;
     const p = this.state.player;
-    const guarded = e.type === 'brute' && e.stunT <= 0 && weaponId !== 'rail' && weaponId !== 'ability'
+    const guarded = !bypassArmor && e.type === 'brute' && e.stunT <= 0 && weaponId !== 'rail' && weaponId !== 'ability'
       && Math.abs(angleDelta(Math.atan2(p.y - e.y, p.x - e.x) - e.angle)) < .95;
     if (guarded) amount *= .55;
     e.hp = Math.max(0, e.hp - amount); e.hitT = .18; e.blockT = guarded ? .2 : 0;
@@ -1700,8 +2058,9 @@ class Game {
 
   kill(e, reward = true) {
     const s = this.state, p = s.player;
-    if (!s.enemies.includes(e)) return;
-    e.hp = 0; s.enemies = s.enemies.filter(v => v !== e); s.remaining = s.enemies.length; s.kills++;
+    if (e.dead || !s.enemies.includes(e)) return;
+    this.combatDepth++;
+    e.dead = true; e.hp = 0; s.enemies = s.enemies.filter(v => v !== e); s.remaining = s.enemies.length; s.kills++;
     if (reward) {
       s.combo = s.comboT > 0 ? Math.min(8, s.combo + 1) : 1; s.comboT = 4;
       const points = Math.round(ENEMIES[e.type].points * (1 + Math.max(0, s.combo - 1) * .12) * this.difficulty.score);
@@ -1712,6 +2071,8 @@ class Game {
       this.emit('kill', { enemy: e.type, points, combo: s.combo, x: e.x, y: e.y });
     }
     this.effect('explosion', e.x, e.y, e.type === 'boss' ? 1.2 : .5, { radius: e.type === 'boss' ? 2 : .6 });
+    if (e.ignited && !e.detonated) this.queueTorchBlast(e);
+    this.combatDepth--;
     this.refreshObjective(); this.tryCompleteEncounter();
   }
 
@@ -1731,7 +2092,7 @@ class Game {
 
   tryCompleteEncounter() {
     const s = this.state;
-    if (s.status !== 'playing' || s.enemies.length || s.objectives.some(o => !o.done)) return false;
+    if (s.status !== 'playing' || this.combatDepth > 0 || this.processingBlasts || this.blastQueue.length || s.enemies.length || s.objectives.some(o => !o.done)) return false;
     s.score += Math.round((250 + s.wave * 70) * this.difficulty.score);
     s.projectiles = []; s.player.moving = 0; s.interactTarget = null;
     if (s.wave === s.maxWaves) {
@@ -1889,6 +2250,8 @@ class Game {
   updateEnemy(e, dt) {
     if (e.hp <= 0 || this.state.status !== 'playing') return;
     const s = this.state, p = s.player, cfg = ENEMIES[e.type];
+    this.updateBurn(e, dt);
+    if (e.dead || s.status !== 'playing') return;
     e.hitT = Math.max(0, e.hitT - dt); e.blockT = Math.max(0, (e.blockT || 0) - dt);
     e.stunT = Math.max(0, e.stunT - dt);
     if (e.type === 'boss' && e.hp <= e.maxHp * .5 && e.phase === 1) {
@@ -1949,18 +2312,24 @@ class Game {
     const alive = [];
     for (const b of s.projectiles) {
       if (s.status !== 'playing') break;
-      b.life -= dt * slow;
-      if (b.life <= 0) continue;
-      const dx = b.vx * dt * slow, dy = b.vy * dt * slow, steps = Math.max(1, Math.ceil(Math.hypot(dx, dy) / .08));
+      const friendly = b.owner === 'player', step = dt * (friendly ? 1 : slow);
+      b.life -= step;
+      if (b.life <= 0) { if (friendly && b.type === 'rocket') this.detonateRocket(b); continue; }
+      const dx = b.vx * step, dy = b.vy * step, steps = Math.max(1, Math.ceil(Math.hypot(dx, dy) / .08));
       let dead = false;
       for (let i = 0; i < steps; i++) {
-        b.x += dx / steps; b.y += dy / steps;
-        if (this.isWall(b.x, b.y)) { dead = true; break; }
-        if (Math.hypot(b.x - p.x, b.y - p.y) < .22 + b.radius) { this.hurt(b.damage, b.type); dead = true; break; }
+        const x = b.x + dx / steps, y = b.y + dy / steps;
+        if (this.isWall(x, y)) { if (friendly) this.detonateRocket(b); dead = true; break; }
+        b.x = x; b.y = y;
+        if (friendly) {
+          const hit = s.enemies.find(e => e.hp > 0 && Math.hypot(b.x - e.x, b.y - e.y) < ENEMIES[e.type].radius + b.radius
+            && this.lineOfSight(b.x, b.y, e.x, e.y));
+          if (hit) { this.detonateRocket(b, hit.x, hit.y); dead = true; break; }
+        } else if (Math.hypot(b.x - p.x, b.y - p.y) < .22 + b.radius) { this.hurt(b.damage, b.type); dead = true; break; }
       }
       if (!dead) alive.push(b);
     }
-    s.projectiles = alive;
+    s.projectiles = s.status === 'playing' ? alive : [];
   }
 
   update(dt, input = {}) {
@@ -1969,9 +2338,9 @@ class Game {
     dt = clamp(Number.isFinite(dt) ? dt : 0, 0, .04);
     if (dt === 0) return;
     s.elapsed += dt; this.flowTimer -= dt;
-    this.shotCooldown = Math.max(0, this.shotCooldown - dt); this.invulnerable = Math.max(0, this.invulnerable - dt);
+    this.shotCooldown = Math.max(p.weaponId === 'minigun' && input.fire ? -.04 : 0, this.shotCooldown - dt); this.invulnerable = Math.max(0, this.invulnerable - dt);
     this.dashT = Math.max(0, this.dashT - dt);
-    for (const field of ['muzzleT', 'hurtT', 'dashCooldown', 'abilityCooldown', 'abilityActiveT']) p[field] = Math.max(0, p[field] - dt);
+    for (const field of ['muzzleT', 'attackT', 'hurtT', 'dashCooldown', 'abilityCooldown', 'abilityActiveT']) p[field] = Math.max(0, p[field] - dt);
     for (const field of ['shotFeedbackT', 'dashFlashT', 'comboT']) s[field] = Math.max(0, s[field] - dt);
     if (s.comboT === 0) s.combo = 0;
     if (p.reloadT > 0) { p.reloadT = Math.max(0, p.reloadT - dt); if (p.reloadT === 0) p.ammo = p.magSize; this.writeWeapon(); }
@@ -1998,6 +2367,7 @@ class Game {
     if (this.dashT > 0) { dx = this.dashX * 9.5 * dt; dy = this.dashY * 9.5 * dt; }
     this.move(p, dx, dy); p.moving = Math.min(1, Math.hypot(dx, dy) / Math.max(.001, dt * this.moveSpeed));
     if (input.reload) this.reload();
+    this.updateMinigun(dt, !!input.fire);
     if (input.fire) this.shoot();
     if (s.status !== 'playing') return;
     this.updateObjectives(interactPressed);
@@ -2047,6 +2417,7 @@ const TIERS=['low','balanced','high'];
 const ENEMY_SIZE={drone:[.82,1.03],striker:[.88,1.03],brute:[1.05,1.38],sniper:[.91,1.43],leech:[1.02,.72],support:[1.12,1.24],boss:[1.75,2.01]};
 const ENEMY_LIGHT={drone:'cyan',striker:'red',brute:'amber',sniper:'violet',leech:'red',support:'mint',boss:'amber'};
 const GLOW_RGB={cyan:[84,224,245],amber:[255,149,69],red:[255,91,77],white:[220,244,255],violet:[174,131,255],mint:[98,241,185]};
+const DEFAULT_MUZZLE={x:181,y:106},DEFAULT_DISPLAY={x:325,y:357};
 function surface(w,h){const c=document.createElement('canvas');c.width=w;c.height=h;return c;}
 function line(c,x1,y1,x2,y2,color,width=1){c.beginPath();c.moveTo(x1,y1);c.lineTo(x2,y2);c.strokeStyle=color;c.lineWidth=width;c.stroke();}
 function polygon(c,points,fill){c.beginPath();points.forEach(([x,y],i)=>c[i?'lineTo':'moveTo'](x,y));c.closePath();c.fillStyle=fill;c.fill();}
@@ -2059,6 +2430,45 @@ function coolantStamp(){
   return out;
 }
 
+// Small, prepainted animation atlases: no canvas or texture creation in a frame.
+function createPyroArt(){
+  const flames=[],fireballs=[],rockets=[];
+  for(let f=0;f<16;f++){
+    const out=surface(96,160),c=out.getContext('2d'),a=f*TAU/16;
+    const halo=c.createRadialGradient(48,112,3,48,112,54);halo.addColorStop(0,'rgba(255,172,46,.3)');halo.addColorStop(1,'rgba(220,56,12,0)');c.fillStyle=halo;c.fillRect(0,0,96,160);
+    for(let layer=0;layer<3;layer++){
+      c.save();c.translate(48,150);c.scale(1-layer*.23,1-layer*.24);c.translate(-48,-150);
+      const g=c.createLinearGradient(0,9,0,151);g.addColorStop(0,layer?'#ffd88a':'#f46b29');g.addColorStop(.48,layer?'#ffe08c':'#ffb638');g.addColorStop(1,layer===2?'#ffffe5':layer?'#fff5b4':'#f8701a');c.fillStyle=g;c.globalAlpha=layer===0?.85:.94;
+      const dx=Math.sin(a+layer*.8)*9,dy=Math.cos(a*2+layer)*6;
+      c.beginPath();c.moveTo(24,147);c.bezierCurveTo(9,127,18,101,28+dx*.2,81+dy);c.bezierCurveTo(25,106,38,110,36,87);
+      c.bezierCurveTo(26+dx,58,55+dx,39,45+dx,8+dy);c.bezierCurveTo(76+dx*.3,35,61,65,65,83);
+      c.bezierCurveTo(75,73,81,62,77,47-dy);c.bezierCurveTo(98,97,82,153,51,153);c.bezierCurveTo(39,155,31,152,24,147);c.fill();c.restore();
+    }
+    flames.push(out);
+  }
+  for(let f=0;f<12;f++){
+    const out=surface(192,192),c=out.getContext('2d'),t=f/11,hot=1-t;
+    for(let i=0;i<15;i++){
+      const a=i*2.399963+(i%3)*.17,r=25+(i*19%45),x=96+Math.cos(a)*r,y=99+Math.sin(a)*r*.85,sz=23+(i*13%19)+t*5;
+      const g=c.createRadialGradient(x-sz*.22,y-sz*.2,1,x,y,sz);
+      g.addColorStop(0,t<.22?'#fff4bf':t<.62?'#ffcd68':'#be6c36');g.addColorStop(.3,t<.45?'#ffbd4e':'#d87630');g.addColorStop(.72,t<.55?'#ed671ce6':'#734a32c7');g.addColorStop(1,'rgba(42,30,26,0)');c.fillStyle=g;c.globalAlpha=1-t*.26;c.beginPath();c.arc(x,y,sz,0,TAU);c.fill();
+    }
+    const core=c.createRadialGradient(95,102,1,95,102,68);core.addColorStop(0,`rgba(255,${Math.round(215+hot*40)},${Math.round(108+hot*123)},${hot*.92})`);core.addColorStop(.4,`rgba(255,164,45,${hot*.55})`);core.addColorStop(1,'rgba(255,84,10,0)');c.fillStyle=core;c.fillRect(0,0,192,192);fireballs.push(out);
+  }
+  for(let f=0;f<16;f++){
+    const out=surface(128,96),c=out.getContext('2d'),a=f*TAU/16,sx=Math.sin(a)*48,sy=-Math.cos(a)*12,tx=64-sx*.48,ty=49-sy*.48,nx=64+sx*.55,ny=49+sy*.55,len=Math.hypot(sx,sy)||1,px=-sy/len,py=sx/len;
+    const metal=c.createLinearGradient(0,36,0,63);metal.addColorStop(0,'#e1e4c5');metal.addColorStop(.3,'#9baf83');metal.addColorStop(.62,'#435746');metal.addColorStop(1,'#192e33');
+    for(const s of[-1,1])polygon(c,[[tx+px*7*s,ty+py*7*s],[tx+px*17*s-sx*.07,ty+py*17*s-sy*.07],[tx+sx*.24+px*6*s,ty+sy*.24+py*6*s]],'#708e7d');
+    polygon(c,[[tx+px*7,ty+py*7],[nx+px*6,ny+py*6],[nx-px*6,ny-py*6],[tx-px*7,ty-py*7]],metal);
+    polygon(c,[[nx+px*6,ny+py*6],[nx+sx*.28,ny+sy*.28],[nx-px*6,ny-py*6]],'#cbdab5');
+    line(c,tx+px*5,ty+py*5,nx+px*4,ny+py*4,'#e6eac9',1);line(c,tx+sx*.56+px*6,ty+sy*.56+py*6,tx+sx*.56-px*6,ty+sy*.56-py*6,'#edc479',3);
+    if(Math.cos(a)>.1){const r=5+Math.cos(a)*3;c.fillStyle='#182a2e';c.beginPath();c.ellipse(tx,ty,r,Math.max(3,r*.72),0,0,TAU);c.fill();c.fillStyle='#ffd38c';c.beginPath();c.arc(tx,ty,r*.55,0,TAU);c.fill();c.fillStyle='#ffffdb';c.beginPath();c.arc(tx,ty,r*.28,0,TAU);c.fill();}
+    rockets.push(out);
+  }
+  const slash=surface(128,128),sc=slash.getContext('2d');sc.translate(64,64);sc.rotate(-.35);sc.strokeStyle='#c9faff';sc.lineWidth=4;sc.beginPath();sc.ellipse(0,0,54,33,0,-.8,1.9);sc.stroke();sc.strokeStyle='#ffffff';sc.lineWidth=1.5;sc.stroke();
+  return {flames,fireballs,rockets,slash};
+}
+
 class Renderer {
   constructor(canvas){
     this.canvas=canvas;this.ctx=canvas.getContext('2d',{alpha:false,desynchronized:true});
@@ -2069,6 +2479,7 @@ class Renderer {
     this.glows={};this.rings={};
     for(const [key,rgb] of Object.entries(GLOW_RGB)){this.glows[key]=radialStamp(`rgba(${rgb.join(',')},${key==='white'?.8:.55})`);this.rings[key]=ringStamp(`rgb(${rgb.join(',')})`);}
     this.shadow=radialStamp('rgba(0,2,7,.82)',128,.12);this.smoke=radialStamp('rgba(67,77,91,.44)');this.mist=radialStamp('rgba(153,219,229,.36)');this.coolant=coolantStamp();
+    this.pyro=createPyroArt();this.hotSmoke=radialStamp('rgba(76,64,56,.66)');this.rocketTrails=new WeakMap();this.burnTrails=new WeakMap();this.burstAges=new WeakMap();this.barrelAngle=0;this.nearLight=0;
     this.particles=Array.from({length:128},()=>({}));this.particleCount=0;this.seenEffects=new WeakSet();
     this.itemPool=Array.from({length:128},()=>({}));this.items=[];this.itemCount=0;
     this.lastStatus='';this.lastTime=0;this.sceneTime=0;this.lastX=0;this.lastY=0;this.speed=0;this.bobPhase=0;
@@ -2106,7 +2517,7 @@ class Renderer {
     if(!this.artCache.has(theme))this.artCache.set(theme,createStationArt(theme));
     const art=this.artCache.get(theme);this.theme=theme;this.walls=art.walls;this.floorArt=art.floor;this.ceilingArt=art.ceiling;this.props=art.props;this.palette=art.palette;this.deckMark=art.mark?.data;
     const fog=this.palette.fog;this.fogStyles=Array.from({length:101},(_,i)=>`rgba(${fog.join(',')},${i/100})`);
-    this.map=null;this.particleCount=0;this.seenEffects=new WeakSet();this.costSamples=0;
+    this.map=null;this.particleCount=0;this.seenEffects=new WeakSet();this.rocketTrails=new WeakMap();this.burnTrails=new WeakMap();this.burstAges=new WeakMap();this.costSamples=0;
     if(this.w)this.updateHaze();
   }
   updateHaze(){
@@ -2150,13 +2561,16 @@ class Renderer {
     if(this.lastTime&&active){const ds=Math.hypot(p.x-this.lastX,p.y-this.lastY)/Math.max(.001,dt);this.speed+=(Math.min(4,ds)-this.speed)*Math.min(1,dt*9);}
     else this.speed*=.85;
     this.lastTime=time;this.lastX=p.x;this.lastY=p.y;if(active||menu)this.sceneTime+=dt;const sceneTime=this.sceneTime;
-    if(active)this.bobPhase+=dt*this.speed*2.5;
-    if(menu&&this.lastStatus!=='menu'){this.particleCount=0;this.seenEffects=new WeakSet();}this.lastStatus=state.status;
+    if(active){this.bobPhase+=dt*this.speed*2.5;if(p.weaponId==='minigun')this.barrelAngle=(this.barrelAngle+dt*clamp(p.weaponSpin||0,0,1)*55)%TAU;}
+    if(menu&&this.lastStatus!=='menu'){this.particleCount=0;this.seenEffects=new WeakSet();this.rocketTrails=new WeakMap();this.burnTrails=new WeakMap();this.burstAges=new WeakMap();}this.lastStatus=state.status;
     const hurtShake=active?(p.hurtT||0)*2.5:0;
     this.horizon=h*.46+(active?Math.sin(this.bobPhase*2)*this.speed*.7:0)+Math.sin(sceneTime*57)*hurtShake;
     this.angle=p.angle+(menu?Math.sin(sceneTime*.12)*.17:0)+Math.sin(sceneTime*43)*hurtShake*.001;
     this.dirX=Math.cos(this.angle);this.dirY=Math.sin(this.angle);this.planeX=-this.dirY*w/(2*this.projection);this.planeY=this.dirX*w/(2*this.projection);this.player=p;
-    c.globalAlpha=1;c.globalCompositeOperation='source-over';this.updateParticles(state,active?dt:0);
+    const melee=p.weaponId==='knife'||p.weaponId==='torch';
+    this.nearLight=melee?(p.weaponId==='torch'?.32+.045*Math.sin(sceneTime*17)+.025*Math.cos(sceneTime*31):0):clamp((p.muzzleT||0)*15,0,1);
+    const finishBurst=state.status==='upgrade'||state.status==='won'||state.status==='lost';
+    c.globalAlpha=1;c.globalCompositeOperation='source-over';this.updateParticles(state,active||finishBurst?dt:0);
     this.drawFloor(p);this.drawWalls(state,sceneTime);this.drawLighting(state,sceneTime);this.drawHazards(state,sceneTime);this.drawTelegraphs(state,sceneTime);this.drawObjects(state,sceneTime);this.drawParticles();this.drawDust(sceneTime);
     c.fillStyle=this.haze;c.fillRect(0,0,w,h);
     if(!menu){this.drawWeapon(state,sceneTime);if(active||state.status==='paused')this.drawReticle(state);}
@@ -2170,7 +2584,7 @@ class Renderer {
   }
   drawFloor(p){
     const fw=this.floorCanvas.width,fh=this.floorCanvas.height,data=this.floorImage.data,scale=fw/this.w,proj=this.projection*scale,hor=this.horizon*scale;
-    const leftX=this.dirX-this.planeX,leftY=this.dirY-this.planeY,rightX=this.dirX+this.planeX,rightY=this.dirY+this.planeY,muzzle=clamp((p.muzzleT||0)*15,0,1),irr=this.irradiance,lw=this.lw,lh=this.lh,fogColor=this.palette.fog;
+    const leftX=this.dirX-this.planeX,leftY=this.dirY-this.planeY,rightX=this.dirX+this.planeX,rightY=this.dirY+this.planeY,muzzle=this.nearLight,irr=this.irradiance,lw=this.lw,lh=this.lh,fogColor=this.palette.fog;
     const mark=this.deckMark,mx=this.markX,my=this.markY,cryo=this.theme==='cryo',bridge=this.theme==='bridge';
     for(let y=0;y<fh;y++){
       const lower=y>=hor,d=(lower?this.eye:this.wallHeight-this.eye)*proj/Math.max(.6,Math.abs(y-hor)),art=lower?this.floorArt:this.ceilingArt,tex=art.data,ts=art.size;
@@ -2199,7 +2613,7 @@ class Renderer {
     const n=clamp(Number(cell)||0,0,4);if(n===1&&((mx+my+side)%3===0))return 6;if(n===2&&(mx+my)%4===0)return 7;if(n===3&&(mx+my+side)%2===0)return 6;return n;
   }
   drawWalls(state,time){
-    const c=this.ctx,map=state.map,p=state.player,w=this.w,h=this.h,rows=map.length,cols=map[0].length,stride=Math.max(this.budget.wallStep,w>1050?2:1),muzzle=clamp((p.muzzleT||0)*15,0,1);
+    const c=this.ctx,map=state.map,p=state.player,w=this.w,h=this.h,rows=map.length,cols=map[0].length,stride=Math.max(this.budget.wallStep,w>1050?2:1),muzzle=this.nearLight;
     for(let sx=0;sx<w;sx+=stride){
       const cameraX=2*(sx+.5*stride)/w-1,rayX=this.dirX+this.planeX*cameraX,rayY=this.dirY+this.planeY*cameraX;let mx=Math.floor(p.x),my=Math.floor(p.y),side=0;
       const deltaX=Math.abs(1/(rayX||.00001)),deltaY=Math.abs(1/(rayY||.00001)),stepX=rayX<0?-1:1,stepY=rayY<0?-1:1;
@@ -2258,7 +2672,8 @@ class Renderer {
       const sprite=this.glows[light.color],size=this.projection*.65/q.depth;this.imageAt(sprite,q.x-size/2,q.y-size/2,size,size,q.depth,.2,'lighter');this.groundStamp(light.x,light.y,.7,sprite,.11/(1+q.depth*.04),'lighter');
       if(this.theme==='cryo'&&rendered<= (this.budget.detail?4:1))this.groundStamp(light.x+Math.sin(time*.15+rendered)*.2,light.y,1.2,this.mist,.13);
     }
-    for(const e of state.enemies||[]){if(e.hp<=0)continue;const boss=e.type==='boss',heavy=e.type==='brute',color=(e.stunT||0)>0?'cyan':boss&&e.phase===2?'red':ENEMY_LIGHT[e.type]||'cyan';this.groundStamp(e.x,e.y,boss?.82:heavy?.56:.4,this.shadow,boss?.72:.58);this.groundStamp(e.x,e.y,boss?.85:.43,this.glows[color],(boss?.28:.12)*(1+.12*Math.sin(time*5+(e.seed||e.id||0))),'lighter');}
+    for(const e of state.enemies||[]){if(e.hp<=0)continue;const boss=e.type==='boss',heavy=e.type==='brute',color=(e.stunT||0)>0?'cyan':boss&&e.phase===2?'red':ENEMY_LIGHT[e.type]||'cyan';this.groundStamp(e.x,e.y,boss?.82:heavy?.56:.4,this.shadow,boss?.72:.58);this.groundStamp(e.x,e.y,boss?.85:.43,this.glows[color],(boss?.28:.12)*(1+.12*Math.sin(time*5+(e.seed||e.id||0))),'lighter');if(e.burnT>0)this.groundStamp(e.x,e.y,boss?1.1:.7,this.glows.amber,.4+.06*Math.sin(time*18+(e.id||0)),'lighter');}
+    for(const e of state.effects||[])if(e.life>0&&(e.type==='fireburst'||e.type==='rocketExplosion')){const t=this.burstProgress(e),r=(e.radius||2.4)*Math.min(1,.2+t*3);this.groundStamp(e.x,e.y,r,this.glows.amber,(1-t)*.6,'lighter');}
     for(const pickup of state.pickups||[])this.groundStamp(pickup.x,pickup.y,.35,this.glows[pickup.type==='health'?'mint':'amber'],.22,'lighter');
     for(const o of state.objectives||[])this.groundStamp(o.x,o.y,o.type==='terminal'?.43:.32,this.shadow,.65);
   }
@@ -2317,11 +2732,27 @@ class Renderer {
     for(const o of state.objectives||[]){const terminal=o.type==='terminal',sprite=this.props[terminal?(o.done?'terminalDone':'terminal'):(o.done?'sampleDone':'sample')];this.addItem(o.x,o.y,sprite,terminal?.72:.47,terminal?1.15:.66,terminal||o.done?0:.05+Math.sin(time*2.4)*.025,null,o.done?.7:1,false,o);}
     for(const item of state.pickups||[])this.addItem(item.x,item.y,this.pickupSprites[item.type]||this.pickupSprites.ammo,.44,.53,.05+Math.sin(time*2+(item.phase||0))*.045,null,.96);
     for(const shot of state.projectiles||[]){
-      this.addItem(shot.x,shot.y,this.orb,.3,.3,.5,null,1,true);
-      this.ctx.globalCompositeOperation='lighter';this.worldLine(shot.x-(shot.vx||0)*.055,shot.y-(shot.vy||0)*.055,.65,shot.x,shot.y,.65,'#ffb675',2,.7);this.ctx.globalCompositeOperation='source-over';
+      if(shot.type==='rocket'){
+        const speed=Math.hypot(shot.vx||0,shot.vy||0)||1,ux=(shot.vx||0)/speed,uy=(shot.vy||0)/speed,a=Math.atan2(uy,ux)-this.angle,frame=((Math.round(a/TAU*16)%16)+16)%16;
+        this.addItem(shot.x,shot.y,this.pyro.rockets[frame],.72,.54,.38);
+        this.addItem(shot.x-ux*.22,shot.y-uy*.22,this.glows.amber,.32,.32,.48,null,.85,true);
+        this.addItem(shot.x-ux*.21,shot.y-uy*.21,this.glows.white,.13,.13,.57,null,.9,true);
+        this.ctx.globalCompositeOperation='lighter';this.worldLine(shot.x-ux*.6,shot.y-uy*.6,.64,shot.x-ux*.18,shot.y-uy*.18,.64,'#ffd9a1',3,.9);this.ctx.globalCompositeOperation='source-over';
+      }else{
+        this.addItem(shot.x,shot.y,this.orb,.3,.3,.5,null,1,true);
+        this.ctx.globalCompositeOperation='lighter';this.worldLine(shot.x-(shot.vx||0)*.055,shot.y-(shot.vy||0)*.055,.65,shot.x,shot.y,.65,'#ffb675',2,.7);this.ctx.globalCompositeOperation='source-over';
+      }
     }
     for(const effect of state.effects||[]){
       if(effect.life<=0)continue;const type=effect.type,explosion=type==='explosion',field=type==='emp'||type==='shock'||type==='heal',age=Math.max(0,(explosion?.5:field?.7:.2)-effect.life);
+      if(type==='fireburst'||type==='rocketExplosion'){
+        const t=this.burstProgress(effect),radius=clamp(effect.radius||2.4,.5,4),growth=.2+.8*Math.min(1,t*3.3),size=radius*(type==='rocketExplosion'?1.5:1.28)*growth,frame=Math.min(11,Math.floor(t*12));
+        this.addItem(effect.x,effect.y,this.pyro.fireballs[frame],size,Math.min(2.35,size*.70),.02,null,clamp((1-t)*2.1,0,1));
+        if(t<.25)this.addItem(effect.x,effect.y,this.glows[type==='rocketExplosion'?'white':'amber'],size*1.35,Math.min(2.4,size*.9),.03,null,(1-t*4)*.75,true);
+        continue;
+      }
+      if(type==='slash'){this.addItem(effect.x,effect.y,this.pyro.slash,.8,.8,.2,null,clamp(effect.life*5,0,1),true);continue;}
+      if(type==='flame'){const frame=Math.floor(time*22)%16;this.addItem(effect.x,effect.y,this.pyro.flames[frame],.4,.65,.1,null,clamp(effect.life*2,0,.7));continue;}
       const color=type==='emp'?'cyan':type==='shock'?'violet':type==='heal'?'mint':type==='critical'?'white':'amber';
       this.addItem(effect.x,effect.y,explosion||field?this.glows[color]:this.spark,field?1+age*2:explosion?.75+age*2:.35+age,field?1+age*2:explosion?.75+age*2:.35+age,field?.05:explosion?.3:.45,null,clamp(effect.life*(field?.6:explosion?1.6:4),0,1),true);
     }
@@ -2333,6 +2764,7 @@ class Renderer {
     if(!any)return;
     const centerVisible=center>4&&center<this.w-4&&depth<this.zBuffer[center|0]+.02;
     if(e&&e.type==='boss'){const size=width*.65,pulse=.12+.025*Math.sin(time*4);this.imageAt(this.glows[e.phase===2?'red':'amber'],center-size*.5,top+height*.28,size,size,depth,pulse,'lighter');}
+    if(e&&e.burnT>0)this.drawBurningEnemy(e,center,top,width,height,depth,time,centerVisible);
     if(e&&centerVisible){
       if(e.type==='boss'||e.hitT>0||e.hp<e.maxHp){const bw=clamp(width*.5,22,e.type==='boss'?140:64),by=top+height*.09;c.fillStyle='rgba(5,14,23,.9)';c.fillRect(center-bw*.5-2,by-2,bw+4,6);c.fillStyle=e.type==='boss'?(e.phase===2?'#ff6976':'#ffad72'):ENEMY_LIGHT[e.type]==='mint'?'#8aebc4':'#76dfe3';c.fillRect(center-bw*.5,by,bw*clamp(e.hp/(e.maxHp||1),0,1),2);}
       if((e.stunT||0)>0){const by=top+height*.2,r=clamp(width*.21,7,25);c.strokeStyle='#a1edff';c.lineWidth=1.4;c.beginPath();c.ellipse(center,by,r,r*.3,0,time*4,time*4+TAU*.78);c.stroke();line(c,center-r*.4,by-4,center,by-10,'#bdf7ff',1.5);line(c,center,by-10,center+r*.25,by-5,'#bdf7ff',1.5);}
@@ -2345,22 +2777,70 @@ class Renderer {
       if(target){c.fillStyle='rgba(6,23,31,.85)';c.fillRect(center-31,by-28,62,15);c.fillStyle='#ddffec';c.textAlign='center';c.font=`bold ${clamp(this.w/70,9,13)}px sans-serif`;c.fillText('ТЕРМИНАЛ',center,by-17);c.textAlign='start';}
     }
   }
-  spawnParticle(x,y,z,vx,vy,vz,life,type,size,color='amber'){
-    if(this.particleCount>=this.budget.particles)return;const p=this.particles[this.particleCount++];p.x=x;p.y=y;p.z=z;p.vx=vx;p.vy=vy;p.vz=vz;p.life=life;p.maxLife=life;p.type=type;p.size=size;p.color=color;
+  drawBurningEnemy(e,center,top,width,height,depth,time,centerVisible){
+    const n=this.budget.detail?5:3,phase=(e.id||e.seed||0)*1.7,fuse=clamp(e.burnT/(e.burnDuration||2.6),0,1);
+    const glow=Math.min(width*1.35,height*.95);this.imageAt(this.glows.amber,center-glow*.5,top+height*.44-glow*.5,glow,glow,depth,.16+.15*(1-fuse),'lighter');
+    for(let i=0;i<n;i++){
+      const spread=(i/(n-1)-.5)*width*.71,flameH=height*(.37+(i%2)*.20)+Math.sin(time*16+i+phase)*height*.035,flameW=flameH*.44,baseY=top+height*(.98-(i%2)*.20),frame=((Math.floor(time*23+phase+i*3)%16)+16)%16;
+      this.imageAt(this.pyro.flames[frame],center+spread-flameW*.5,baseY-flameH,flameW,flameH,depth,.73+.14*(1-fuse));
+    }
+    if(centerVisible&&depth<13){
+      const c=this.ctx,r=clamp(width*.08,6,13),x=center+width*.32,y=top+height*.13;
+      c.fillStyle='rgba(35,12,7,.88)';c.beginPath();c.arc(x,y,r+3,0,TAU);c.fill();c.strokeStyle=e.burnT<.65?'#fff0c1':'#ffb16e';c.lineWidth=2;c.beginPath();c.arc(x,y,r,-Math.PI/2,-Math.PI/2+TAU*fuse);c.stroke();
+      c.fillStyle='#ffdaa1';c.font=`bold ${Math.max(8,Math.round(r*.95))}px monospace`;c.textAlign='center';c.fillText(String(Math.max(1,Math.ceil(e.burnT))),x,y+r*.34);c.textAlign='start';
+    }
   }
+  spawnParticle(x,y,z,vx,vy,vz,life,type,size,color='amber',growth=2.8,priority=false){
+    let index=this.particleCount;
+    if(index>=this.budget.particles){if(!priority)return;let oldest=Infinity;index=0;for(let i=0;i<this.particleCount;i++){const e=this.particles[i],age=e.life/e.maxLife;if(age<oldest){oldest=age;index=i;}}}
+    else this.particleCount++;
+    const p=this.particles[index];p.x=x;p.y=y;p.z=z;p.vx=vx;p.vy=vy;p.vz=vz;p.life=life;p.maxLife=life;p.type=type;p.size=size;p.color=color;p.growth=growth;
+  }
+  burstProgress(effect){const clock=this.burstAges.get(effect),life=effect.maxLife||.95;return clamp(clock?clock.age/life:1-effect.life/life,0,1);}
   updateParticles(state,dt){
+    // Let the last explosion finish behind the result/upgrade panel, without advancing game state.
+    // An explicit player pause still freezes both the scene and cosmetic clocks.
+    for(const effect of state.effects||[])if(effect.type==='fireburst'||effect.type==='rocketExplosion'){
+      const life=effect.maxLife||.95;let clock=this.burstAges.get(effect);
+      if(!clock){clock={age:Math.max(0,life-effect.life)};this.burstAges.set(effect,clock);}
+      else if(state.status==='playing')clock.age=Math.max(0,life-effect.life);
+      else clock.age=Math.min(life,clock.age+dt);
+    }
     // Swap-remove expired particles; the pool remains allocated across frames and encounters.
     for(let i=0;i<this.particleCount;i++){
       const e=this.particles[i];e.life-=dt;
       if(e.life<=0||i>=this.budget.particles){const last=this.particles[--this.particleCount];this.particles[this.particleCount]=e;this.particles[i]=last;i--;continue;}
-      e.x+=e.vx*dt;e.y+=e.vy*dt;e.z+=e.vz*dt;if(e.type==='spark'){e.vz-=dt*2.3;if(e.z<.035){e.z=.035;e.vz=Math.abs(e.vz)*.3;e.vx*=.6;e.vy*=.6;}}if(e.type==='smoke')e.size+=dt*.32;if(e.type==='ring')e.size+=dt*2.8;
+      e.x+=e.vx*dt;e.y+=e.vy*dt;e.z+=e.vz*dt;if(e.type==='spark'){e.vz-=dt*2.3;if(e.z<.035){e.z=.035;e.vz=Math.abs(e.vz)*.3;e.vx*=.6;e.vy*=.6;}}if(e.type==='smoke')e.size+=dt*.32;if(e.type==='ring')e.size+=dt*e.growth;
     }
     for(const effect of state.effects||[]){
-      if(!effect||this.seenEffects.has(effect))continue;this.seenEffects.add(effect);const type=effect.type,explosion=type==='explosion',field=type==='emp'||type==='shock'||type==='heal';
+      if(!effect||this.seenEffects.has(effect))continue;this.seenEffects.add(effect);const type=effect.type,explosion=type==='explosion',field=type==='emp'||type==='shock'||type==='heal',fire=type==='fireburst'||type==='rocketExplosion';
+      if(type==='slash')continue;
       const color=type==='emp'?'cyan':type==='shock'?'violet':type==='heal'?'mint':type==='critical'?'white':'amber';
+      if(fire){
+        const radius=effect.radius||2.4,n=this.budget.detail?22:10,rocket=type==='rocketExplosion';
+        this.spawnParticle(effect.x,effect.y,.035,0,0,0,.7,'ring',.25,rocket?'white':'amber',(radius-.25)/.7,true);
+        for(let i=0;i<n;i++){const a=i*2.399963,speed=.8+(i%7)*.34;this.spawnParticle(effect.x,effect.y,.42,Math.cos(a)*speed,Math.sin(a)*speed,.8+(i%5)*.24,.55+(i%5)*.1,'spark',.026+(i%2)*.01,i%4?'amber':'red');}
+        for(let i=0;i<(this.budget.detail?7:3);i++){const a=i*2.399963;this.spawnParticle(effect.x+Math.cos(a)*.35,effect.y+Math.sin(a)*.35,.55,Math.cos(a)*.21,Math.sin(a)*.21,.6+(i%3)*.1,1.05+(i%3)*.13,'smoke',.5+(i%3)*.14,'fire');}
+        continue;
+      }
       const n=field?5:explosion?(this.budget.detail?16:9):(this.budget.detail?5:3);
       for(let i=0;i<n;i++){const a=i*2.399963+(effect.x+effect.y)*3.1,speed=explosion?.7+(i%6)*.23:.25+(i%4)*.17;this.spawnParticle(effect.x,effect.y,.55,Math.cos(a)*speed,Math.sin(a)*speed,(explosion?.6:.3)+(i%5)*.16,explosion?.45+(i%5)*.1:.18+(i%3)*.07,'spark',explosion?.024:.016,color);}
       if(explosion||field){this.spawnParticle(effect.x,effect.y,.03,0,0,0,field?.8:.55,'ring',field?.5:.35,color);if(explosion&&this.budget.detail)for(let i=0;i<3;i++)this.spawnParticle(effect.x+(i-1)*.12,effect.y,.5,(i-1)*.12,.04,.42,1,'smoke',.25,color);}
+    }
+    if(!(dt>0)||state.status!=='playing')return;
+    const ambientLimit=Math.floor(this.budget.particles*.65);
+    for(const e of state.enemies||[])if(e.hp>0&&e.burnT>0){
+      const bucket=Math.floor(this.sceneTime*(this.budget.detail?7:3)+(e.id||0));if(this.burnTrails.get(e)===bucket)continue;this.burnTrails.set(e,bucket);if(this.particleCount>=ambientLimit)continue;
+      const size=ENEMY_SIZE[e.type]||ENEMY_SIZE.drone,a=bucket*2.399963,r=size[0]*.2;
+      this.spawnParticle(e.x+Math.cos(a)*r,e.y+Math.sin(a)*r,size[1]*.77,Math.cos(a)*.12,Math.sin(a)*.12,.55,.8,'smoke',size[0]*.37,'fire');
+      this.spawnParticle(e.x+Math.cos(a)*r,e.y+Math.sin(a)*r,size[1]*.65,Math.cos(a)*.1,Math.sin(a)*.1,.7,.5,'ember',.014,'amber');
+    }
+    for(const shot of state.projectiles||[])if(shot.type==='rocket'){
+      let trail=this.rocketTrails.get(shot);if(!trail){trail={x:shot.x,y:shot.y};this.rocketTrails.set(shot,trail);continue;}
+      const dx=shot.x-trail.x,dy=shot.y-trail.y,d=Math.hypot(dx,dy),spacing=this.budget.detail?.18:.32;if(d<spacing)continue;
+      const n=Math.min(this.budget.detail?4:2,Math.max(1,Math.floor(d/spacing)));
+      for(let i=0;i<n&&this.particleCount<ambientLimit;i++){const t=i/n;this.spawnParticle(trail.x+dx*t,trail.y+dy*t,.61,0,0,.08,.42+(i%2)*.08,'smoke',.15,'fire');}
+      trail.x=shot.x;trail.y=shot.y;
     }
   }
   drawParticles(){
@@ -2368,33 +2848,86 @@ class Renderer {
     for(let i=0;i<this.particleCount;i++){
       const e=this.particles[i],q=this.project(e.x,e.y,e.z);if(q.depth<.15||q.depth>30)continue;const fade=clamp(e.life/e.maxLife,0,1);
       if(e.type==='ring'){this.groundStamp(e.x,e.y,e.size,this.rings[e.color]||this.rings.amber,fade*.4,'lighter');continue;}const size=e.size*this.projection/q.depth;
-      if(e.type==='smoke'){this.imageAt(this.smoke,q.x-size*.5,q.y-size*.5,size,size,q.depth,fade*.65);continue;}if(q.x<0||q.x>=this.w||q.depth>this.zBuffer[q.x|0])continue;
+      if(e.type==='smoke'){this.imageAt(e.color==='fire'?this.hotSmoke:this.smoke,q.x-size*.5,q.y-size*.5,size,size,q.depth,fade*.65);continue;}if(q.x<0||q.x>=this.w||q.depth>this.zBuffer[q.x|0])continue;
       const rgb=GLOW_RGB[e.color]||GLOW_RGB.amber;c.globalCompositeOperation='lighter';this.worldLine(e.x-e.vx*.028,e.y-e.vy*.028,e.z-e.vz*.028,e.x,e.y,e.z,`rgb(${rgb.join(',')})`,clamp(size,1,3),fade);c.fillStyle='#efffff';c.globalAlpha=fade;c.fillRect(q.x-1,q.y-1,1.5,1.5);c.globalAlpha=1;c.globalCompositeOperation='source-over';
     }
   }
+  drawTorchFlame(c,anchor,time,swing){
+    const frame=Math.floor(time*24)%16,fw=92+Math.sin(time*17)*5,fh=145+Math.cos(time*21)*8;
+    c.save();c.globalCompositeOperation='lighter';c.globalAlpha=.24;c.drawImage(this.glows.amber,anchor.x-110,anchor.y-150,220,220);c.restore();
+    if(this.budget.detail&&swing>.1){for(let i=2;i>=1;i--){c.globalAlpha=swing*.14;c.drawImage(this.pyro.flames[(frame+i*3)%16],anchor.x-fw*.5+i*19*swing,anchor.y-fh*.94+i*13*swing,fw,fh);}}
+    c.globalAlpha=1;c.drawImage(this.pyro.flames[frame],anchor.x-fw*.5,anchor.y-fh*.94,fw,fh);
+    const n=this.budget.detail?5:2;c.save();c.globalCompositeOperation='lighter';
+    for(let i=0;i<n;i++){const t=fract(time*.9+i*.223),x=anchor.x+Math.sin(time*2.7+i)*18+Math.sin(i*1.7)*t*28,y=anchor.y-45-t*145;c.globalAlpha=(1-t)*.75;c.fillStyle=i%2?'#ffd383':'#fff1c7';c.fillRect(x,y,1.5,2.4);}
+    c.restore();
+  }
+  drawMinigun(c,p,time){
+    const b=this.weaponMeta?.minigun?.barrel;if(!b)return;
+    const spin=clamp(p.weaponSpin||0,0,1),heat=clamp(p.weaponHeat||0,0,1),r=b.radius||50,rotor=this.weaponParts?.minigunRotor;
+    c.save();c.translate(b.x,b.y);c.rotate(b.rotation??-.52);c.scale(1,b.scaleY??.76);
+    if(rotor){c.save();c.rotate(this.barrelAngle);c.drawImage(rotor,-64,-64,128,128);c.restore();}
+    else{c.rotate(this.barrelAngle);for(let i=0;i<6;i++){const a=i*TAU/6;c.fillStyle='#102029';c.beginPath();c.arc(Math.cos(a)*r*.58,Math.sin(a)*r*.58,r*.17,0,TAU);c.fill();}}
+    if(heat>.05){
+      c.globalCompositeOperation='lighter';c.globalAlpha=heat*heat*.36;c.drawImage(this.glows.red,-r*1.35,-r*1.35,r*2.7,r*2.7);
+      c.strokeStyle=p.weaponOverheated?'#ff8b57':'#ea9257';c.lineWidth=2;c.globalAlpha=heat*.55;c.beginPath();c.arc(0,0,r*.91,0,TAU);c.stroke();
+    }
+    if(spin>.15&&this.budget.detail){c.globalAlpha=spin*.16;c.strokeStyle='#c9d4ca';c.lineWidth=3;c.beginPath();c.arc(0,0,r*.67,this.barrelAngle,this.barrelAngle+Math.PI*.65);c.stroke();}
+    c.restore();
+    if(heat>.58){
+      const n=this.budget.detail?3:1;c.save();
+      for(let i=0;i<n;i++){const t=fract(time*.53+i*.31),size=34+t*53;c.globalAlpha=(heat-.5)*(1-t)*.6;c.drawImage(this.hotSmoke,b.x-size*.5+Math.sin(i+time)*8,b.y-15-t*90-size*.5,size,size);}
+      c.restore();
+    }
+  }
   drawWeapon(state,time){
-    const c=this.ctx,p=state.player,w=this.w,h=this.h,size=w<h?Math.min(w*.90,h*.43):Math.min(w*.55,h*.69),recoil=clamp((p.muzzleT||0)*14,0,1),reload=p.reloadT>0?Math.sin(Math.PI*clamp(1-p.reloadT/(p.reloadDuration||1.3),0,1)):0;
-    const bobX=Math.sin(this.bobPhase)*this.speed*1.1,bobY=Math.abs(Math.cos(this.bobPhase))*this.speed*1.1,x=w*.5-size*.39+bobX+recoil*size*.012,y=h-size*.90+bobY+recoil*size*.045+reload*size*.42;
-    const id=p.weaponId||'pulse',sprite=this.weapons?.[id]||this.weapon,meta=this.weaponMeta?.[id],accent=meta?.accent||'#ffc67c',muzzle=meta?.muzzle||{x:181,y:106},display=meta?.display||{x:325,y:357};
+    const c=this.ctx,p=state.player,w=this.w,h=this.h,id=p.weaponId||'pulse',meta=this.weaponMeta?.[id],melee=id==='knife'||id==='torch';
+    const base=w<h?Math.min(w*.90,h*.43):Math.min(w*.55,h*.69),size=base*(id==='minigun'?1.06:id==='knife'?1.02:1);
+    const progress=p.attackT>0?clamp(1-p.attackT/(p.attackDuration||.3),0,1):1,attacking=p.attackT>0;
+    const recoil=melee?0:clamp((p.muzzleT||0)*14,0,1),launch=id==='rpg'&&attacking?Math.pow(1-progress,3):0,kick=Math.max(recoil,launch);
+    const reload=!melee&&p.reloadT>0?Math.sin(Math.PI*clamp(1-p.reloadT/(p.reloadDuration||1.3),0,1)):0;
+    const bobX=Math.sin(this.bobPhase)*this.speed*1.1,bobY=Math.abs(Math.cos(this.bobPhase))*this.speed*1.1;
+    let x=w*.5-size*.39+bobX+kick*size*.012,y=h-size*.90+bobY+kick*size*(id==='rpg'?.075:.045)+reload*size*.42,rotation=reload*.24,swing=0;
+    if(melee&&attacking){
+      swing=Math.sin(Math.PI*clamp((progress+(id==='knife'?.1:.08))/(id==='knife'?.80:.95),0,1));
+      if(id==='knife'){x-=size*.26*swing;y+=size*(.15*Math.sin(progress*Math.PI)-.15*swing);rotation=-1.05*swing;}
+      else{x-=size*.18*swing;y+=size*.10*swing;rotation=-.76*swing+.09*Math.sin(progress*TAU);}
+    }
+    const sprite=id==='rpg'&&p.ammo<=0?(this.weaponParts?.rpgEmpty||this.weapons?.rpg||this.weapon):(this.weapons?.[id]||this.weapon);
+    const accent=meta?.accent||'#ffc67c',muzzle=meta?.muzzle||DEFAULT_MUZZLE,display=melee||meta?.display===null?null:meta?.display||DEFAULT_DISPLAY;
     if(!sprite)return;
-    c.save();c.translate(x+size*.6,y+size*.7);c.rotate(reload*.24);c.translate(-size*.6,-size*.7);c.drawImage(sprite,0,0,size,size);
-    c.save();c.scale(size/480,size/480);c.translate(display.x,display.y);c.transform(1,-.60,0,1,0,0);c.fillStyle=p.ammo<=Math.max(1,(p.magSize||20)*.15)?'#ffb09c':'#b9fff1';c.font='bold 16px monospace';c.fillText(String(p.ammo??0).padStart(2,'0'),-9,0);c.restore();
-    if(recoil>0){
-      c.globalCompositeOperation='lighter';const mx=size*muzzle.x/480,my=size*muzzle.y/480,r=size*((id==='scatter'?.23:id==='rail'?.13:.18)+recoil*.07);c.globalAlpha=recoil*.75;c.drawImage(this.glows[id==='rail'?'violet':id==='pulse'?'cyan':'amber'],mx-r,my-r,r*2,r*2);
-      c.save();c.translate(mx,my);c.rotate(Math.sin(time*29)*.3);polygon(c,[[0,-r*.78],[r*.14,-r*.15],[r*.5,-r*.17],[r*.2,r*.05],[r*.22,r*.37],[0,r*.18],[-r*.4,r*.3],[-r*.18,0],[-r*.42,-r*.29],[-r*.1,-r*.17]],accent);c.fillStyle='#fff8ef';c.beginPath();c.arc(0,0,r*.13,0,TAU);c.fill();c.restore();
+    c.save();c.translate(x+size*.64,y+size*.77);c.rotate(rotation);c.translate(-size*.64,-size*.77);c.scale(size/480,size/480);
+    if(id==='knife'&&attacking&&progress<.65){c.save();c.globalCompositeOperation='lighter';c.globalAlpha=swing*.22;c.drawImage(this.pyro.slash,65,21,245,245);c.restore();}
+    c.drawImage(sprite,0,0,480,480);
+    if(id==='minigun')this.drawMinigun(c,p,time);
+    if(id==='torch')this.drawTorchFlame(c,meta?.flame||muzzle,time,swing);
+    if(display){
+      c.save();c.translate(display.x,display.y);c.transform(1,-.60,0,1,0,0);c.fillStyle=p.weaponOverheated?'#ff815e':p.ammo<=Math.max(1,(p.magSize||20)*.15)?'#ffb09c':'#b9fff1';c.font='bold 16px monospace';c.fillText(String(p.ammo??0).padStart(2,'0'),-9,0);
+      if(id==='minigun'){const heat=clamp(p.weaponHeat||0,0,1);c.fillStyle='#17322e';c.fillRect(-10,5,32,3);c.fillStyle=heat>.75?'#ff8c60':'#f6c577';c.fillRect(-10,5,32*heat,3);}c.restore();
+    }
+    if(!melee&&id!=='rpg'&&recoil>0){
+      let mx=muzzle.x,my=muzzle.y;
+      if(id==='minigun'&&meta?.barrel){const b=meta.barrel,u=Math.cos(this.barrelAngle)*(b.radius||50)*.58,v=Math.sin(this.barrelAngle)*(b.radius||50)*.58*(b.scaleY??.76),a=b.rotation??-.52;mx+=u*Math.cos(a)-v*Math.sin(a);my+=u*Math.sin(a)+v*Math.cos(a);}
+      const r=(id==='minigun'?42:id==='scatter'?110:id==='rail'?62:86)+recoil*30;
+      c.save();c.globalCompositeOperation='lighter';c.globalAlpha=recoil*.75;c.drawImage(this.glows[id==='rail'?'violet':id==='pulse'?'cyan':'amber'],mx-r,my-r,r*2,r*2);
+      c.translate(mx,my);c.rotate(Math.sin(time*29)*.3);polygon(c,[[0,-r*.78],[r*.14,-r*.15],[r*.5,-r*.17],[r*.2,r*.05],[r*.22,r*.37],[0,r*.18],[-r*.4,r*.3],[-r*.18,0],[-r*.42,-r*.29],[-r*.1,-r*.17]],accent);c.fillStyle='#fff8ef';c.beginPath();c.arc(0,0,r*.13,0,TAU);c.fill();c.restore();
+    }
+    if(id==='rpg'&&launch>.1){
+      c.save();c.globalCompositeOperation='lighter';c.globalAlpha=launch*.45;c.drawImage(this.glows.amber,muzzle.x-50,muzzle.y-50,100,100);c.restore();
+      if(this.budget.detail){c.save();c.globalAlpha=launch*.22;c.drawImage(this.hotSmoke,330,270,120,120);c.restore();}
     }
     c.restore();c.globalAlpha=1;c.globalCompositeOperation='source-over';
   }
   drawReticle(state){
-    const c=this.ctx,p=state.player,x=this.w*.5,y=this.horizon;let onTarget=false;
-    for(const e of state.enemies||[]){const dx=e.x-p.x,dy=e.y-p.y,d=dx*this.dirX+dy*this.dirY,side=-dx*this.dirY+dy*this.dirX;if(e.hp>0&&d>0&&d<this.zBuffer[x|0]&&Math.abs(side)<(e.type==='boss'?.65:.27)){onTarget=true;break;}}
-    const scale=clamp(this.w/700,.8,1.25),id=p.weaponId||'pulse',gap=((id==='scatter'?15:id==='rail'?9:6)+(p.muzzleT||0)*50)*scale,len=(id==='rail'?4:6)*scale;
-    c.strokeStyle=onTarget?'#ffad82':'rgba(222,246,247,.88)';c.lineWidth=1.4*scale;c.beginPath();
-    if(id==='scatter')for(const s of[-1,1])for(const t of[-1,1]){c.moveTo(x+s*gap,y+t*(gap-len));c.lineTo(x+s*gap,y+t*gap);c.lineTo(x+s*(gap-len),y+t*gap);}
+    const c=this.ctx,p=state.player,x=this.w*.5,y=this.horizon,id=p.weaponId||'pulse',melee=id==='knife'||id==='torch';let onTarget=false;
+    for(const e of state.enemies||[]){const dx=e.x-p.x,dy=e.y-p.y,d=dx*this.dirX+dy*this.dirY,side=-dx*this.dirY+dy*this.dirX,inRange=!melee||Math.hypot(dx,dy)<=(id==='knife'?1.55:1.5);if(e.hp>0&&inRange&&d>0&&d<this.zBuffer[x|0]&&Math.abs(side)<(e.type==='boss'?.65:.27)){onTarget=true;break;}}
+    const scale=clamp(this.w/700,.8,1.25),gap=((id==='scatter'?15:id==='rail'?9:6)+(melee?0:(p.muzzleT||0)*50))*scale,len=(id==='rail'?4:6)*scale;
+    c.strokeStyle=p.weaponOverheated?'#ff8b67':onTarget?'#ffad82':'rgba(222,246,247,.88)';c.lineWidth=1.4*scale;c.beginPath();
+    if(melee){c.arc(x,y,5*scale,.35,Math.PI-.35);c.moveTo(x-3*scale,y-4*scale);c.lineTo(x,y-7*scale);c.lineTo(x+3*scale,y-4*scale);}
+    else if(id==='scatter'||id==='rpg')for(const s of[-1,1])for(const t of[-1,1]){c.moveTo(x+s*gap,y+t*(gap-len));c.lineTo(x+s*gap,y+t*gap);c.lineTo(x+s*(gap-len),y+t*gap);}
     else {c.moveTo(x-gap-len,y);c.lineTo(x-gap,y);c.moveTo(x+gap,y);c.lineTo(x+gap+len,y);c.moveTo(x,y-gap-len);c.lineTo(x,y-gap);c.moveTo(x,y+gap);c.lineTo(x,y+gap+len);}
     c.stroke();if(id==='rail'){c.globalAlpha=.45;c.beginPath();c.arc(x,y,5*scale,0,TAU);c.stroke();c.globalAlpha=1;}c.fillStyle=onTarget?'#ffb58b':'#e2f5f4';c.fillRect(x-1,y-1,2,2);
     if(state.shotFeedbackT>0){c.globalAlpha=clamp(state.shotFeedbackT*8,0,1);c.strokeStyle='#fff0d6';c.lineWidth=2;for(const dx of[-1,1])for(const dy of[-1,1]){c.beginPath();c.moveTo(x+dx*10*scale,y+dy*10*scale);c.lineTo(x+dx*16*scale,y+dy*16*scale);c.stroke();}c.globalAlpha=1;}
-    if(p.reloadT>0){c.strokeStyle='#ffae82';c.lineWidth=2;c.beginPath();c.arc(x,y,23*scale,-Math.PI/2,-Math.PI/2+TAU*(1-p.reloadT/(p.reloadDuration||1.3)));c.stroke();}
+    if(!melee&&p.reloadT>0){c.strokeStyle='#ffae82';c.lineWidth=2;c.beginPath();c.arc(x,y,23*scale,-Math.PI/2,-Math.PI/2+TAU*(1-p.reloadT/(p.reloadDuration||1.3)));c.stroke();}
   }
   drawAbility(p,time){
     const c=this.ctx,color=p.classId==='engineer'?'cyan':p.classId==='recon'?'violet':'amber',sprite=this.glows[color],pulse=.09+.03*Math.sin(time*4),size=this.w*.45;
@@ -2417,7 +2950,7 @@ return Renderer;
 
 const Sound = (() => {
 class Sound {
-  constructor(){this.ctx=null;this.master=null;this.muted=false;this.drone=null;this.lastPulse=0;}
+  constructor(){this.ctx=null;this.master=null;this.muted=false;this.drone=null;this.lastPulse=0;this.noiseCache=new Map();this.motor=null;this.motorGain=null;this.fireGain=null;this.lastBlast=0;}
   async unlock(){
     try{
       if(!this.ctx){
@@ -2426,6 +2959,13 @@ class Sound {
         this.ctx=new AC();this.master=this.ctx.createGain();this.master.gain.value=this.muted?0:.32;this.master.connect(this.ctx.destination);
         const low=this.ctx.createOscillator(), gain=this.ctx.createGain(),filter=this.ctx.createBiquadFilter();
         low.type='sawtooth';low.frequency.value=43;filter.type='lowpass';filter.frequency.value=150;gain.gain.value=.025;low.connect(filter);filter.connect(gain);gain.connect(this.master);low.start();this.drone=gain;
+        this.motor=this.ctx.createOscillator();this.motorGain=this.ctx.createGain();const motorFilter=this.ctx.createBiquadFilter();
+        this.motor.type='sawtooth';this.motor.frequency.value=50;motorFilter.type='lowpass';motorFilter.frequency.value=700;this.motorGain.gain.value=0;
+        this.motor.connect(motorFilter);motorFilter.connect(this.motorGain);this.motorGain.connect(this.master);this.motor.start();
+        const flame=this.ctx.createBufferSource(),flameBuffer=this.ctx.createBuffer(1,this.ctx.sampleRate,this.ctx.sampleRate),flameData=flameBuffer.getChannelData(0),flameFilter=this.ctx.createBiquadFilter();
+        let brown=0;for(let i=0;i<flameData.length;i++){brown=(brown+Math.random()*.04-.02)/1.02;flameData[i]=brown*3+(Math.random()<.001?(Math.random()-.5)*.8:0);}
+        flame.buffer=flameBuffer;flame.loop=true;flameFilter.type='lowpass';flameFilter.frequency.value=2200;this.fireGain=this.ctx.createGain();this.fireGain.gain.value=0;
+        flame.connect(flameFilter);flameFilter.connect(this.fireGain);this.fireGain.connect(this.master);flame.start();
       }
       if(this.ctx.state==='suspended')await this.ctx.resume();
     }catch{}
@@ -2433,15 +2973,19 @@ class Sound {
   mute(value){this.muted=value;if(this.master)this.master.gain.setTargetAtTime(value?0:.32,this.ctx.currentTime,.08);}
   tone(freq,end,duration,volume=.2,type='sine',delay=0){
     if(!this.ctx||this.muted)return;const t=this.ctx.currentTime+delay,o=this.ctx.createOscillator(),g=this.ctx.createGain();
-    o.type=type;o.frequency.setValueAtTime(freq,t);o.frequency.exponentialRampToValueAtTime(Math.max(15,end),t+duration);g.gain.setValueAtTime(.001,t);g.gain.exponentialRampToValueAtTime(Math.max(.002,volume),t+.008);g.gain.exponentialRampToValueAtTime(.001,t+duration);o.connect(g);g.connect(this.master);o.start(t);o.stop(t+duration+.01);
+    o.type=type;o.frequency.setValueAtTime(freq,t);o.frequency.exponentialRampToValueAtTime(Math.max(15,end),t+duration);g.gain.setValueAtTime(.001,t);g.gain.exponentialRampToValueAtTime(Math.max(.002,volume),t+.008);g.gain.exponentialRampToValueAtTime(.001,t+duration);o.connect(g);g.connect(this.master);o.onended=()=>{o.disconnect();g.disconnect();};o.start(t);o.stop(t+duration+.01);
   }
   noise(duration,volume=.18,cutoff=1200){
-    if(!this.ctx||this.muted)return;const n=Math.ceil(this.ctx.sampleRate*duration),b=this.ctx.createBuffer(1,n,this.ctx.sampleRate),d=b.getChannelData(0);for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*(1-i/n);const src=this.ctx.createBufferSource(),g=this.ctx.createGain(),f=this.ctx.createBiquadFilter();src.buffer=b;f.type='lowpass';f.frequency.value=cutoff;g.gain.value=volume;src.connect(f);f.connect(g);g.connect(this.master);src.start();
+    if(!this.ctx||this.muted)return;const n=Math.ceil(this.ctx.sampleRate*duration);let b=this.noiseCache.get(n);if(!b){b=this.ctx.createBuffer(1,n,this.ctx.sampleRate);const d=b.getChannelData(0);for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*(1-i/n);this.noiseCache.set(n,b);}const src=this.ctx.createBufferSource(),g=this.ctx.createGain(),f=this.ctx.createBiquadFilter();src.buffer=b;f.type='lowpass';f.frequency.value=cutoff;g.gain.value=volume;src.connect(f);f.connect(g);g.connect(this.master);src.onended=()=>{src.disconnect();f.disconnect();g.disconnect();};src.start();
   }
   play(type,event={}){
     if(!this.ctx||this.muted)return;
     if(type==='shot'){
-      if(event.weaponId==='scatter'){this.tone(95,24,.24,.62,'sawtooth');this.noise(.19,.35,2300);this.tone(180,45,.13,.2,'triangle',.03);}
+      if(event.weaponId==='knife'){this.noise(.14,.16,2800);this.tone(420,130,.09,.07,'triangle');}
+      else if(event.weaponId==='torch'){this.noise(.25,.25,2100);this.tone(150,45,.16,.17,'triangle');}
+      else if(event.weaponId==='minigun'){this.tone(170,45,.055,.27,'sawtooth');this.noise(.045,.15,3700);}
+      else if(event.weaponId==='rpg'){this.tone(110,24,.34,.6,'sawtooth');this.noise(.32,.43,1900);this.tone(480,95,.5,.1,'triangle');}
+      else if(event.weaponId==='scatter'){this.tone(95,24,.24,.62,'sawtooth');this.noise(.19,.35,2300);this.tone(180,45,.13,.2,'triangle',.03);}
       else if(event.weaponId==='rail'){this.tone(2600,170,.26,.24,'sawtooth');this.tone(120,30,.19,.4,'sine');this.noise(.055,.18,6500);}
       else{this.tone(155,35,.12,.48,'sawtooth');this.noise(.09,.18,3300);}
     }
@@ -2454,6 +2998,9 @@ class Sound {
     if(type==='wave'){this.tone(180,180,.2,.16,'triangle');this.tone(270,270,.2,.14,'triangle',.23);this.tone(360,360,.32,.13,'triangle',.46);}
     if(type==='upgrade'){this.tone(320,640,.4,.16,'triangle');}
     if(type==='weapon'){this.tone(280,420,.065,.09,'square');this.noise(.06,.06,1100);}
+    if(type==='ignite'){this.noise(.42,.3,2600);this.tone(160,70,.3,.16,'triangle');}
+    if(type==='detonate'&&this.ctx.currentTime-this.lastBlast>.05){this.lastBlast=this.ctx.currentTime;this.tone(74,19,.65,event.source==='rpg'?.7:.55,'sine');this.noise(.65,.38,1200);this.noise(.16,.3,4300);}
+    if(type==='overheat'){this.noise(.45,.19,3400);this.tone(880,700,.14,.12,'square');this.tone(880,700,.14,.1,'square',.2);}
     if(type==='critical'){this.tone(1800,800,.1,.13,'sine');}
     if(type==='interact'){this.tone(440,440,.12,.13,'sine');this.tone(880,880,.19,.12,'triangle',.12);}
     if(type==='ability'){
@@ -2465,7 +3012,12 @@ class Sound {
     if(type==='lost'){this.tone(240,45,.8,.25,'sawtooth');}
     if(type==='click')this.tone(700,900,.055,.09,'sine');
   }
-  update(state){if(!this.ctx||this.muted)return;const playing=state.status==='playing';if(this.drone)this.drone.gain.setTargetAtTime(playing?.035:.012,this.ctx.currentTime,.3);if(playing&&state.player.hp<30&&this.ctx.currentTime-this.lastPulse>.8){this.lastPulse=this.ctx.currentTime;this.tone(65,40,.12,.32);this.tone(58,38,.1,.24,'sine',.17);}}
+  update(state){if(!this.ctx)return;const playing=state.status==='playing',p=state.player,t=this.ctx.currentTime,spin=playing&&p.weaponId==='minigun'?(p.weaponSpin||0):0;
+    if(this.drone)this.drone.gain.setTargetAtTime(playing?.035:.012,t,.3);
+    if(this.motor){this.motor.frequency.setTargetAtTime(45+spin*155,t,.06);this.motorGain.gain.setTargetAtTime(spin*.065,t,.08);}
+    if(this.fireGain){const burning=playing&&(state.enemies||[]).some(e=>e.burnT>0&&Math.hypot(e.x-p.x,e.y-p.y)<5);this.fireGain.gain.setTargetAtTime(playing&&p.weaponId==='torch'?.12:burning?.075:0,t,.15);}
+    if(!this.muted&&playing&&p.hp<30&&t-this.lastPulse>.8){this.lastPulse=t;this.tone(65,40,.12,.32);this.tone(58,38,.1,.24,'sine',.17);}
+  }
 }
 
 return Sound;
@@ -2503,7 +3055,7 @@ function initialize() {
   let joy = { x: 0, y: 0 }, lookDelta = 0, fire = false, touchFire = false;
   let joyPointer = null, lookPointer = null, firePointer = null, lastLookX = 0, lastFireX = 0;
   let helpFrom = 'menu', lastStatus = '', lastHud = 0, bannerTimer, toastTimer, shareTimer;
-  let helpBuilt = false;
+  let helpBuilt = false, arsenalBuilt = false, arsenalResume = false;
   const classMeta = id => GAME_CONFIG.classes.find(item => item.id === id) || GAME_CONFIG.classes[0];
   const difficultyMeta = id => GAME_CONFIG.difficulties.find(item => item.id === id) || GAME_CONFIG.difficulties[1];
   const weaponMeta = id => GAME_CONFIG.weapons.find(item => item.id === id) || GAME_CONFIG.weapons[0];
@@ -2517,6 +3069,8 @@ function initialize() {
     if (event.type === 'pickup') toast(event.pickupType === 'ammo' || event.kind === 'ammo' ? 'Боезапас восстановлен' : 'Ремонтный комплект подобран');
     if (event.type === 'interact') toast('Задача выполнена');
     if (event.type === 'ability') toast(`${game.state.player.abilityName || classMeta(game.state.player.classId).abilityName} — активировано`);
+    if (event.type === 'ignite') toast('Цель горит. Отойди — скоро взрыв!');
+    if (event.type === 'overheat') toast('Миниган перегрет — отпусти огонь, дай стволам остыть');
     if (event.type === 'hurt' && touch && navigator.vibrate) try { navigator.vibrate(20); } catch {}
   } });
 
@@ -2582,10 +3136,11 @@ function initialize() {
   for (let i = 0; i < 8; i++) $('waveTrack').append(document.createElement('i'));
   for (const [i, weapon] of GAME_CONFIG.weapons.entries()) {
     const b = document.createElement('button'); b.type = 'button'; b.dataset.weapon = weapon.id;
-    b.setAttribute('aria-label', `${i + 1}: ${weapon.name}`); b.textContent = `${i + 1} ${weapon.shortName}`;
+    b.setAttribute('aria-label', `${i + 1}: ${weapon.name}`); b.title = `${i + 1} · ${weapon.name}`; b.textContent = String(i + 1);
     b.onclick = () => { if (game.state.status === 'playing') { game.selectWeapon(weapon.id); queuedFire = false; focusGame(); updateHud(); } };
     $('weaponSlots').append(b);
   }
+  $('weaponSlots').append($('openArsenalButton'));
   function syncSettings() {
     const role = classMeta(settings.classId);
     $('classChoices').querySelectorAll('button').forEach(b => b.setAttribute('aria-checked', String(b.dataset.classId === settings.classId)));
@@ -2605,15 +3160,15 @@ function initialize() {
   };
 
   function start() {
-    resetInput(); helpFrom = 'menu'; $('helpScreen').classList.add('hidden');
+    resetInput(); helpFrom = 'menu'; $('helpScreen').classList.add('hidden'); $('arsenalScreen').classList.add('hidden'); arsenalResume = false;
     sound.unlock(); sound.play('click');
     game.start(Math.floor(Date.now() / 86400000), { difficulty: settings.difficulty, classId: settings.classId });
     lastStatus = ''; syncScreens(); updateHud(); focusGame();
-    if (touch) toast('Слева — движение. Справа — прицел и огонь.');
+    if (touch) toast('Удерживай огонь. Кнопка оружия открывает арсенал.');
   }
-  function pause() { if (game.state.status === 'playing') { game.setPaused(true); resetInput(); releaseMouse(); syncScreens(); } }
-  function resume() { if (game.state.status !== 'paused') return; game.setPaused(false); resetInput(); $('helpScreen').classList.add('hidden'); syncScreens(); sound.unlock(); focusGame(); }
-  function menu() { resetInput(); releaseMouse(); game.resetToMenu(); $('helpScreen').classList.add('hidden'); $('toast').classList.add('hidden'); lastStatus = ''; syncScreens(); }
+  function pause() { if (game.state.status === 'playing') { game.setPaused(true); resetInput(); releaseMouse(); syncScreens(); } sound.update(game.state); }
+  function resume() { if (game.state.status !== 'paused') return; game.setPaused(false); resetInput(); $('helpScreen').classList.add('hidden'); $('arsenalScreen').classList.add('hidden'); arsenalResume = false; syncScreens(); sound.unlock(); focusGame(); }
+  function menu() { resetInput(); releaseMouse(); game.resetToMenu(); sound.update(game.state); $('helpScreen').classList.add('hidden'); $('arsenalScreen').classList.add('hidden'); arsenalResume = false; $('toast').classList.add('hidden'); lastStatus = ''; syncScreens(); }
   function syncScreens() {
     const s = game.state; if (lastStatus === s.status) return; lastStatus = s.status;
     for (const id of ['menu', 'pauseScreen', 'upgradeScreen', 'endScreen']) $(id).classList.add('hidden');
@@ -2681,19 +3236,29 @@ function initialize() {
     $('waveValue').textContent = `ЭТАП ${s.wave || 1} / ${s.maxWaves || 8}`; $('objectiveText').textContent = (s.objectiveText || 'Зачисти сектор').replace('E / «Действие»', touch ? 'кнопку терминала' : 'E');
     $('remainingValue').textContent = `Противников: ${s.remaining ?? s.enemies.length}`;
     $('healthNumber').textContent = Math.ceil(Math.max(0, p.hp)); $('healthFill').style.width = `${clamp(p.hp / p.maxHp * 100, 0, 100)}%`; $('healthFill').classList.toggle('danger', p.hp / p.maxHp < .3);
-    $('ammoCurrent').textContent = p.ammo; $('ammoTotal').textContent = p.magSize; $('ammoCurrent').classList.toggle('danger', p.ammo === 0);
-    $('reloadLabel').textContent = p.reloadT > 0 ? 'ПЕРЕЗАРЯДКА…' : weapon.name.toUpperCase();
+    const melee = weapon.kind === 'melee', mini = p.weaponId === 'minigun', heat = clamp(p.weaponHeat || 0, 0, 1);
+    $('ammoCurrent').textContent = melee ? '∞' : p.ammo; $('ammoTotal').textContent = p.magSize; $('ammoCurrent').classList.toggle('danger', !melee && p.ammo === 0);
+    $('ammoCurrent').closest('.ammo-block').classList.toggle('melee', melee);
+    $('reloadLabel').textContent = p.reloadT > 0 ? 'ПЕРЕЗАРЯДКА…' : melee ? `${weapon.name.toUpperCase()} · БЛИЖНИЙ БОЙ` : weapon.name.toUpperCase();
     $('reloadFill').style.width = `${p.reloadT > 0 ? clamp((1 - p.reloadT / Math.max(.01, p.reloadDuration)) * 100, 0, 100) : 0}%`;
     $('scoreValue').textContent = num(s.score); $('comboValue').textContent = s.combo > 1 ? `СЕРИЯ ×${s.combo}` : '';
     $('dashButton').classList.toggle('cooldown', p.dashCooldown > 0); $('dashButton').querySelector('small').textContent = p.dashCooldown > 0 ? `${p.dashCooldown.toFixed(1)} с` : 'РЫВОК';
-    $('touchWeaponName').textContent = weapon.shortName; $('weaponButton').setAttribute('aria-label', `${weapon.name}. Сменить оружие`);
+    $('touchWeaponName').textContent = weapon.shortName; $('weaponButton').setAttribute('aria-label', `${weapon.name}. Открыть арсенал`);
+    const weaponStatus = mini ? p.weaponOverheated ? 'ПЕРЕГРЕВ — ОСТЫВАЕТ' : p.weaponSpin > .01 && p.weaponSpin < 1 ? 'РАСКРУТКА СТВОЛОВ' : heat > .02 ? `НАГРЕВ ${Math.round(heat * 100)}%` : 'УДЕРЖИВАЙ ОГОНЬ' : melee ? p.weaponId === 'torch' ? 'ПОДЖОГ → ВЗРЫВ' : 'УДАР ВБЛИЗИ' : p.weaponId === 'rpg' ? 'УРОН ПО ПЛОЩАДИ' : '';
+    $('weaponStatus').textContent = weaponStatus; $('weaponStatus').classList.toggle('danger', !!p.weaponOverheated);
+    $('weaponButtonState').textContent = mini && (p.weaponSpin > .01 || heat > .02) ? p.weaponOverheated ? 'ОСТЫВАЕТ' : p.weaponSpin > .01 && p.weaponSpin < 1 ? 'РАСКРУТКА' : `${Math.round(heat * 100)}% НАГРЕВ` : 'АРСЕНАЛ';
+    $('weaponButton').classList.toggle('overheated', !!p.weaponOverheated); $('weaponButton').style.setProperty('--weapon-heat', `${mini ? heat * 100 : 0}%`);
+    $('weaponHeatTrack').classList.toggle('hidden', !mini); $('weaponHeatFill').style.width = `${heat * 100}%`; $('weaponHeatTrack').classList.toggle('danger', !!p.weaponOverheated);
+    $('reloadButton').disabled = melee; $('reloadButton').classList.toggle('inactive', melee);
+    $('fireLabel').textContent = p.weaponOverheated ? 'ОСТЫВАЕТ' : melee ? 'УДАР' : 'ОГОНЬ';
+    $('fireButton').setAttribute('aria-label', melee ? 'Удар, удерживай для повторных атак' : 'Огонь, удерживай для стрельбы'); $('fireButton').classList.toggle('overheated', !!p.weaponOverheated);
     $('weaponSlots').querySelectorAll('button').forEach(b => { b.classList.toggle('active', b.dataset.weapon === p.weaponId); b.setAttribute('aria-pressed', String(b.dataset.weapon === p.weaponId)); });
     const active = p.abilityActiveT > 0, remaining = Math.max(0, p.abilityCooldown || 0);
     $('abilityLabel').textContent = p.abilityName || role.abilityName; $('abilityStatus').textContent = active ? 'АКТИВЕН' : remaining > 0 ? `${Math.ceil(remaining)} СЕК` : 'ГОТОВ';
     $('abilityFill').style.width = `${clamp(1 - remaining / Math.max(1, p.abilityCooldownMax || 1), 0, 1) * 100}%`;
     $('abilityButton').classList.toggle('cooldown', remaining > 0 && !active); $('abilityButton').classList.toggle('active', active);
     $('abilityButton').querySelector('small').textContent = active ? 'АКТИВЕН' : remaining > 0 ? `${Math.ceil(remaining)} с` : 'НАВЫК';
-    $('abilityButton').setAttribute('aria-label', `${p.abilityName || role.abilityName}: ${remaining > 0 ? `готов через ${Math.ceil(remaining)} секунд` : 'применить навык'}`);
+    $('abilityButton').setAttribute('aria-label', `${p.abilityName || role.abilityName}: ${active ? 'активен' : remaining > 0 ? `готов через ${Math.ceil(remaining)} секунд` : 'применить навык'}`);
     $('waveTrack').querySelectorAll('i').forEach((el, i) => { el.classList.toggle('cleared', i < s.wave - 1); el.classList.toggle('active', i === s.wave - 1); });
     const target = (s.objectives || []).find(o => o.id === s.interactTarget && !o.done), canInteract = !!target && s.status === 'playing';
     $('interactPrompt').classList.toggle('hidden', !canInteract); $('interactButton').classList.toggle('hidden', !canInteract);
@@ -2722,7 +3287,7 @@ function initialize() {
   }
   function buildHelp() {
     if (helpBuilt) return; helpBuilt = true;
-    const controls = touch ? [['Левый стик', 'Движение'], ['Проведи справа', 'Поворот прицела'], ['Удерживай «Огонь»', 'Стрельба и наведение'], ['» / ↻', 'Рывок / перезарядка'], ['«Навык»', 'Активная способность'], ['«Сменить»', 'Следующее оружие'], ['Кнопка у терминала', 'Выполнить задачу'], ['Ⅱ вверху', 'Пауза и сложность']] : [['W A S D / ↑ ↓', 'Движение'], ['Мышь / ← →', 'Поворот прицела'], ['Клик / Пробел', 'Стрельба'], ['Shift / R', 'Рывок / перезарядка'], ['F', 'Активный навык'], ['Q / 1 2 3', 'Выбор оружия'], ['E', 'Активировать терминал'], ['Esc', 'Пауза и сложность']];
+    const controls = touch ? [['Левый стик', 'Движение'], ['Проведи справа', 'Поворот прицела'], ['Удерживай «Огонь»', 'Стрельба; раскрутка минигана'], ['«Удар»', 'Нож и факел вблизи'], ['» / ↻', 'Рывок / перезарядка'], ['«Навык»', 'Активная способность'], ['Кнопка оружия', 'Выбор в арсенале'], ['Ⅱ вверху', 'Пауза и сложность']] : [['W A S D / ↑ ↓', 'Движение'], ['Мышь / ← →', 'Поворот прицела'], ['Клик / Пробел', 'Огонь / удар; удержание'], ['Shift / R', 'Рывок / перезарядка'], ['F / E', 'Навык / терминал'], ['1–7', 'Выбрать оружие'], ['Q / B', 'Следующее / арсенал'], ['Esc', 'Пауза и сложность']];
     for (const [a, b] of controls) { const row = document.createElement('div'), key = document.createElement('span'), value = document.createElement('span'); key.className = 'kbd'; key.textContent = a; value.textContent = b; row.append(key, value); $('helpControls').append(row); }
     for (const weapon of GAME_CONFIG.weapons) codexCard('weaponCards', weapon.name, weapon.description, renderer.weapons?.[weapon.id] || renderer.weapon, true);
     for (const [id, name, description] of enemyDescriptions) codexCard('enemyCards', name, description, renderer.sprites?.[id]);
@@ -2730,6 +3295,45 @@ function initialize() {
   function selectHelp(id) { document.querySelectorAll('[data-help]').forEach(b => b.setAttribute('aria-selected', String(b.dataset.help === id))); for (const section of ['controls', 'weapons', 'enemies']) $(`help-${section}`).classList.toggle('hidden', section !== id); }
   function openHelp() { helpFrom = game.state.status === 'menu' ? 'menu' : 'paused'; if (game.state.status === 'playing') pause(); $('pauseScreen').classList.add('hidden'); $('helpScreen').classList.remove('hidden'); buildHelp(); selectHelp('controls'); }
   function closeHelp() { $('helpScreen').classList.add('hidden'); if (helpFrom === 'paused') $('pauseScreen').classList.remove('hidden'); }
+  const weaponTags = { knife: 'БЛИЖНИЙ БОЙ', torch: 'ПОДЖОГ И ВЗРЫВ', minigun: 'РАСКРУТКА · НАГРЕВ', rpg: 'РАКЕТА · ПЛОЩАДЬ', pulse: 'АВТОМАТИЧЕСКОЕ', scatter: 'БЛИЖНЯЯ ДИСТАНЦИЯ', rail: 'ПРОБИТИЕ ЦЕЛЕЙ' };
+  function takeArsenalWeapon(id) {
+    if (game.state.status !== 'paused' || $('arsenalScreen').classList.contains('hidden')) return;
+    game.selectWeapon(id); resetInput(); updateHud(); closeArsenal();
+  }
+  function buildArsenal() {
+    if (arsenalBuilt) return; arsenalBuilt = true;
+    for (const [i, weapon] of GAME_CONFIG.weapons.entries()) {
+      const b = document.createElement('button'); b.type = 'button'; b.className = 'arsenal-card'; b.dataset.weapon = weapon.id; b.setAttribute('aria-label', `Взять: ${weapon.name}`);
+      const badge = document.createElement('span'); badge.className = 'arsenal-key'; badge.textContent = String(i + 1);
+      const image = document.createElement('canvas'); image.width = 224; image.height = 140; image.setAttribute('aria-hidden', 'true');
+      const art = renderer.weapons?.[weapon.id], c = image.getContext('2d');
+      if (art && c) { const scale = Math.min(image.width / art.width, image.height / art.height); c.drawImage(art, (image.width - art.width * scale) / 2, (image.height - art.height * scale) / 2, art.width * scale, art.height * scale); }
+      const name = document.createElement('strong'), tag = document.createElement('span'), ammo = document.createElement('small');
+      name.textContent = weapon.name; tag.className = 'arsenal-tag'; tag.textContent = weaponTags[weapon.id] || ''; ammo.className = 'arsenal-ammo';
+      b.title = weapon.description; b.append(badge, image, name, tag, ammo);
+      b.onclick = () => takeArsenalWeapon(weapon.id);
+      $('arsenalChoices').append(b);
+    }
+  }
+  function openArsenal() {
+    if (!['playing', 'paused'].includes(game.state.status) || !$('helpScreen').classList.contains('hidden')) return;
+    arsenalResume = game.state.status === 'playing';
+    if (arsenalResume) pause(); else resetInput();
+    buildArsenal(); $('pauseScreen').classList.add('hidden'); $('arsenalScreen').classList.remove('hidden');
+    const p = game.state.player;
+    $('arsenalChoices').querySelectorAll('button').forEach(b => {
+      const meta = weaponMeta(b.dataset.weapon), slot = p.inventory?.[b.dataset.weapon], selected = b.dataset.weapon === p.weaponId;
+      b.classList.toggle('selected', selected); b.setAttribute('aria-pressed', String(selected));
+      b.querySelector('.arsenal-ammo').textContent = meta.kind === 'melee' ? '∞ · без патронов' : `${selected ? p.ammo : slot?.ammo ?? 0} / ${selected ? p.magSize : slot?.magSize ?? 0} зарядов`;
+    });
+    $('arsenalHint').textContent = arsenalResume ? 'Бой на паузе. Выбери оружие — и продолжай.' : 'Выбери оружие. Затем нажми «Продолжить» на паузе.';
+    $('closeArsenalButton').focus({ preventScroll: true });
+  }
+  function closeArsenal() {
+    $('arsenalScreen').classList.add('hidden');
+    if (arsenalResume) { arsenalResume = false; resume(); }
+    else { $('pauseScreen').classList.remove('hidden'); $('pauseArsenalButton').focus({ preventScroll: true }); }
+  }
   document.querySelectorAll('[data-help]').forEach(button => { button.onclick = () => selectHelp(button.dataset.help); });
   function updateSound() {
     const muted = sound.muted;
@@ -2740,11 +3344,16 @@ function initialize() {
   $('startButton').onclick = start; $('restartButton').onclick = start; $('pauseButton').onclick = pause; $('resumeButton').onclick = resume;
   $('exitButton').onclick = menu; $('endMenuButton').onclick = menu; $('helpButton').onclick = openHelp; $('pauseHelpButton').onclick = openHelp;
   $('closeHelpButton').onclick = closeHelp; $('soundButton').onclick = toggleSound; $('menuSound').onclick = toggleSound;
+  $('openArsenalButton').onclick = openArsenal; $('pauseArsenalButton').onclick = openArsenal; $('closeArsenalButton').onclick = closeArsenal;
   if (touch) $('menuHint').textContent = 'Левый стик — движение · справа — прицел и огонь';
 
   addEventListener('keydown', e => {
     if (e.target instanceof HTMLInputElement || e.target instanceof HTMLSelectElement || e.target instanceof HTMLTextAreaElement) return;
-    if (e.code === 'Escape' && !e.repeat) { if (!$('helpScreen').classList.contains('hidden')) closeHelp(); else if (game.state.status === 'playing') pause(); else if (game.state.status === 'paused') resume(); return; }
+    if (e.code === 'Escape' && !e.repeat) { if (!$('arsenalScreen').classList.contains('hidden')) closeArsenal(); else if (!$('helpScreen').classList.contains('hidden')) closeHelp(); else if (game.state.status === 'playing') pause(); else if (game.state.status === 'paused') resume(); return; }
+    if (e.code === 'KeyB' && !e.repeat) { if (!$('arsenalScreen').classList.contains('hidden')) closeArsenal(); else openArsenal(); return; }
+    if (!$('arsenalScreen').classList.contains('hidden') && /^Digit[1-7]$/.test(e.code)) {
+      e.preventDefault(); if (!e.repeat) takeArsenalWeapon(GAME_CONFIG.weapons[Number(e.code.slice(-1)) - 1].id); return;
+    }
     if (e.code === 'Enter' && game.state.status === 'menu' && $('helpScreen').classList.contains('hidden') && !(e.target instanceof HTMLButtonElement)) { e.preventDefault(); start(); return; }
     if (game.state.status !== 'playing') return;
     if (['Space', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Tab'].includes(e.code)) e.preventDefault();
@@ -2755,7 +3364,7 @@ function initialize() {
     if (e.code === 'KeyF') queuedAbility = true;
     if (e.code === 'KeyE') queuedInteract = true;
     if (e.code === 'KeyQ') { game.cycleWeapon(); queuedFire = false; }
-    if (/^Digit[123]$/.test(e.code)) { game.selectWeapon(GAME_CONFIG.weapons[Number(e.code.slice(-1)) - 1].id); queuedFire = false; }
+    if (/^Digit[1-7]$/.test(e.code)) { const weapon = GAME_CONFIG.weapons[Number(e.code.slice(-1)) - 1]; if (weapon) game.selectWeapon(weapon.id); queuedFire = false; }
   });
   addEventListener('keyup', e => keys.delete(e.code));
   addEventListener('blur', () => { resetInput(); pause(); });
@@ -2791,7 +3400,7 @@ function initialize() {
   function actionButton(id, action) { $(id).onclick = () => { if (game.state.status !== 'playing') return; sound.unlock(); action(); }; }
   actionButton('dashButton', () => { queuedDash = true; }); actionButton('reloadButton', () => { queuedReload = true; });
   actionButton('abilityButton', () => { queuedAbility = true; }); actionButton('interactButton', () => { queuedInteract = true; });
-  actionButton('weaponButton', () => { game.cycleWeapon(); queuedFire = false; updateHud(); });
+  actionButton('weaponButton', openArsenal);
 
   async function share() {
     const s = game.state, text = `${s.player.name} в «РУБЕЖЕ»: ${num(s.score)} очков, этап ${s.wave}/${s.maxWaves}. ${classMeta(s.player.classId).name}, ${difficultyMeta(s.difficulty).name.toLowerCase()}${s.difficultyChanged ? ' (смешанный режим)' : ''}. ${s.status === 'won' ? 'Станция освобождена!' : 'Сможешь пройти дальше?'}`;
@@ -2815,13 +3424,13 @@ function initialize() {
         forward: (keys.has('KeyW') || keys.has('ArrowUp') ? 1 : 0) - (keys.has('KeyS') || keys.has('ArrowDown') ? 1 : 0) - joy.y,
         strafe: (keys.has('KeyD') ? 1 : 0) - (keys.has('KeyA') ? 1 : 0) + joy.x,
         turn: ((keys.has('ArrowRight') ? 1 : 0) - (keys.has('ArrowLeft') ? 1 : 0)) * 1.9,
-        lookDelta, fire: queuedFire || fire || touchFire || keys.has('Space'),
+        lookDelta, fire: (game.state.player.weaponId !== 'minigun' && queuedFire) || fire || touchFire || keys.has('Space'),
         dash: queuedDash || keys.has('ShiftLeft') || keys.has('ShiftRight'), reload: queuedReload,
         ability: queuedAbility, interact: queuedInteract
       };
       lookDelta = 0;
       game.update(dt, input);
-      if (game.state.status !== 'playing') queuedFire = false;
+      if (game.state.status !== 'playing' || game.state.player.weaponId === 'minigun') queuedFire = false;
       if (dt > 0) queuedDash = queuedReload = queuedAbility = queuedInteract = false;
       renderer.draw(game.state, now / 1000, { touch }); syncScreens();
       if (now - lastHud > 75) { updateHud(); sound.update(game.state); lastHud = now; }
